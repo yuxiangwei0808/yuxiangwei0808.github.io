@@ -15,628 +15,1669 @@
       content="Ph.D. student at Georgia Tech researching foundation and world models of brain dynamics, and memory, post-training, and evaluation for LLM agents."
     >
     <meta property="og:type" content="website">
+    <meta property="og:image" content="photo.jpg">
+    <meta name="twitter:card" content="summary">
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314685a'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='Georgia,serif' font-size='26' font-weight='700' fill='%23f8f6f1'%3EYW%3C/text%3E%3C/svg%3E"
+    >
+    <!-- Apply saved or system color theme before first paint to prevent flash. -->
+    <script>
+      (() => {
+        const key = "yw-theme";
+        let pref = null;
+        try {
+          const saved = localStorage.getItem(key);
+          if (saved === "light" || saved === "dark") pref = saved;
+        } catch (_) {}
+        const dark = pref ? pref === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+        document.documentElement.dataset.theme = dark ? "dark" : "light";
+      })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400&display=swap"
+      rel="stylesheet"
+    >
     <link rel="stylesheet" href="styles.css">
   </head>
   <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
     <header class="site-header">
-      <a class="brand" href="#top" aria-label="Yuxiang Wei home">
-        <span class="brand-mark">YW</span>
-        <span>Yuxiang Wei</span>
-      </a>
-      <nav class="nav" aria-label="Primary navigation">
-        <a href="#research">Research</a>
-        <a href="#publications">Publications</a>
-        <a href="#experience">Experience</a>
-        <a href="#awards">Awards</a>  
-        <a href="#service">Service</a>
-        <a href="#education">Education</a>
+      <nav class="nav-inner" aria-label="Primary navigation">
+        <a class="brand" href="#top" aria-label="Yuxiang Wei home">
+          <span class="brand-mark" aria-hidden="true">YW</span>
+          <span class="brand-name">Yuxiang Wei</span>
+        </a>
+        <div class="nav-links">
+          <a href="#research">Research</a>
+          <a href="#news">News</a>
+          <a href="#publications">Publications</a>
+          <a href="#experience">Experience</a>
+          <a href="#background">Background</a>
+          <a href="#service">Service</a>
+          <a href="#contact">Contact</a>
+        </div>
+        <button
+          class="theme-toggle"
+          id="theme-toggle"
+          type="button"
+          aria-label="Toggle dark mode"
+          aria-pressed="false"
+          title="Switch to dark mode"
+        >
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20.5 13.2A8.5 8.5 0 0 1 10.8 3.5a8.5 8.5 0 1 0 9.7 9.7Z"/>
+          </svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>
+          </svg>
+        </button>
       </nav>
     </header>
 
-    <main id="top">
-      <section class="hero">
+    <main id="main" class="page">
+      <!-- Hero / About -->
+      <section class="hero" id="top" aria-labelledby="hero-name">
         <div class="hero-content">
-          <h1>Yuxiang Wei</h1>
-          <p class="hero-meta">
-            <span>Ph.D. Student in ECE, Georgia Tech</span>
-            <span class="meta-sep" aria-hidden="true">&middot;</span>
-            <span>Advisor: <a href="https://research.gatech.edu/people/vince-calhoun" target="_blank" rel="noopener noreferrer">Vince D. Calhoun</a></span>
-            <span class="meta-sep" aria-hidden="true">&middot;</span>
-            <a href="mailto:weiyuxiang@gatech.edu">weiyuxiang@gatech.edu</a>
+          <h1 id="hero-name">Yuxiang Wei</h1>
+          <p class="hero-position">Ph.D. Student in Electrical &amp; Computer Engineering</p>
+          <p class="hero-affiliation">
+            Georgia Institute of Technology
+            <span class="sep" aria-hidden="true">&middot;</span>
+            Advised by <a href="https://research.gatech.edu/people/vince-calhoun" target="_blank" rel="noopener noreferrer">Prof. Vince D. Calhoun</a>
+            at the <a href="https://trendscenter.org/" target="_blank" rel="noopener noreferrer">TReNDS Center</a>
           </p>
           <p class="bio-text">
-            I am a Ph.D. student in Electrical and Computer Engineering at <strong>Georgia Tech</strong>, advised by
-            <a href="https://research.gatech.edu/people/vince-calhoun" target="_blank" rel="noopener noreferrer">Vince D. Calhoun</a>
-            at the <a href="https://trendscenter.org/" target="_blank" rel="noopener noreferrer">TReNDS Center</a>.
-            Previously, I worked as a research and applied scientist intern at <strong>Handshake AI</strong>, <strong>Amazon</strong>, and <strong>Tencent</strong>,
-            and as an undergraduate researcher at <strong>Harvard Medical School</strong> and <strong>Tsinghua University</strong>.
+            I build <strong>multimodal foundation models</strong> and <strong>latent world models</strong> of brain dynamics,
+            using post-training and structured representations for language-vision alignment, neural decoding, and long-horizon forecasting.
+            Beyond NeuroAI, I study <strong>trustworthy scientific agents</strong>, <strong>long-horizon agentic memory</strong>,
+            and <strong>interactive evaluation</strong> for LLM agents.
+          </p>
+          <p class="bio-text">
+            Previously, I worked as a research and applied scientist intern at
+            <strong>Handshake AI</strong>, <strong>Amazon</strong>, and <strong>Tencent</strong>,
+            collaborated with <strong>Quanta Alpha</strong>, and conducted undergraduate research at
+            <strong>Harvard Medical School</strong> and <strong>Tsinghua University</strong>.
           </p>
           <div class="actions" aria-label="Profile links">
-            <a class="button primary" href="YuxiangWei.pdf" target="_blank" rel="noopener noreferrer">CV (PDF)</a>
-            <a class="button" href="https://scholar.google.com/citations?user=iGde1EAAAAAJ" target="_blank" rel="noopener noreferrer">Google Scholar</a>
-            <a class="button" href="https://github.com/yuxiangwei0808" target="_blank" rel="noopener noreferrer">GitHub</a>
-            <a class="button" href="https://www.linkedin.com/in/yuxiang-wei-867596236" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-            <a class="button" href="mailto:weiyuxiang@gatech.edu">Email</a>
+            <a class="action-pill primary" href="YuxiangWei.pdf" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                <polyline points="14 2 14 8 20 8"/>
+                <line x1="8" y1="13" x2="16" y2="13"/>
+                <line x1="8" y1="17" x2="13" y2="17"/>
+              </svg>
+              <span>CV (PDF)</span>
+            </a>
+            <a class="action-pill" href="https://scholar.google.com/citations?user=iGde1EAAAAAJ" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M22 10 12 5 2 10l10 5 10-5Z"/>
+                <path d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/>
+              </svg>
+              <span>Google Scholar</span>
+            </a>
+            <a class="action-pill" href="https://github.com/yuxiangwei0808" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/>
+                <path d="M9 18c-4.51 2-5-2-7-2"/>
+              </svg>
+              <span>GitHub</span>
+            </a>
+            <a class="action-pill" href="https://www.linkedin.com/in/yuxiang-wei-867596236" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/>
+                <rect x="2" y="9" width="4" height="12"/>
+                <circle cx="4" cy="4" r="2"/>
+              </svg>
+              <span>LinkedIn</span>
+            </a>
+            <a class="action-pill" href="mailto:weiyuxiang@gatech.edu">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="4" width="20" height="16" rx="2"/>
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+              </svg>
+              <span>Email</span>
+            </a>
           </div>
         </div>
 
-        <div class="hero-portrait">
-          <img src="photo.jpg" alt="Portrait of Yuxiang Wei">
-        </div>
+        <aside class="hero-aside">
+          <div class="hero-portrait">
+            <img src="photo.jpg" alt="Portrait of Yuxiang Wei" width="168" height="168" fetchpriority="high">
+          </div>
+        </aside>
       </section>
 
-      <section id="research" class="section research-section">
-        <div class="section-inner">
-          <div class="research-header">
+      <!-- Research Focus -->
+      <section id="research" class="section" aria-labelledby="research-title">
+        <div class="section-heading">
+          <div>
             <p class="eyebrow">Research Focus</p>
+            <h2 id="research-title">Core Directions</h2>
           </div>
-          <div class="research-grid">
-            <article class="card horizon-card">
-              <h3>World &amp; Foundation Models for Brain Dynamics</h3>
-              <ul class="horizon-list">
-                <li>
-                  <strong>Latent world models of neural state</strong> &mdash; learning internal representations that infer, simulate, and forecast how individual brains evolve under external stimuli and interventions
-                </li>
-                <li>
-                  <strong>Multimodal alignment &amp; reasoning over biosignals</strong> &mdash; bridging continuous, high-dimensional neural recordings with language and vision via foundation models and LLM post-training
-                </li>
-                <li>
-                  <strong>Generalizable &amp; clinically grounded NeuroAI</strong> &mdash; disentangling shared functional structure from individual variability for cross-subject decoding and early disease discovery
-                </li>
-              </ul>
-            </article>
+          <div class="section-meta-controls">
+            <span class="heading-hint">Directions &amp; flagship papers</span>
+            <button id="motion-toggle" class="pill-toggle" type="button" aria-pressed="false">Pause animations</button>
+          </div>
+        </div>
 
-            <article class="card horizon-card">
-              <h3>Reliable &amp; Long-Horizon AI Agents</h3>
-              <ul class="horizon-list">
+        <div class="focus-grid">
+          <!-- Pillar 1: Brain World & Foundation Models -->
+          <article class="focus-card focus-brain">
+            <svg
+              class="focus-diagram motion-brain"
+              viewBox="0 0 360 212"
+              role="img"
+              aria-labelledby="diag-brain-title diag-brain-desc"
+              focusable="false"
+            >
+              <title id="diag-brain-title">World and foundation models for brain dynamics</title>
+              <desc id="diag-brain-desc">An illustrative three-phase cycle: encode continuous 4D fMRI neural signals into a two-timescale latent world model, forecast multi-minute brain rollouts, and align representations with language and vision.</desc>
+              <defs>
+                <radialGradient id="brain-aura">
+                  <stop stop-color="var(--focus-accent)" stop-opacity="0.16"/>
+                  <stop offset="1" stop-color="var(--focus-accent)" stop-opacity="0"/>
+                </radialGradient>
+                <linearGradient id="brain-glass" x2="1" y2="1">
+                  <stop stop-color="var(--focus-accent)" stop-opacity="0.13"/>
+                  <stop offset="1" stop-color="var(--focus-accent)" stop-opacity="0.02"/>
+                </linearGradient>
+                <pattern id="brain-dots" width="18" height="18" patternUnits="userSpaceOnUse">
+                  <circle cx="9" cy="9" r="0.65" fill="currentColor" opacity="0.12"/>
+                </pattern>
+              </defs>
+              <rect width="360" height="212" fill="url(#brain-dots)"/>
+              <ellipse cx="180" cy="102" rx="146" ry="92" fill="url(#brain-aura)"/>
+
+              <!-- Phase header bar -->
+              <g class="sc-steps">
+                <text x="20" y="18">INFER</text>
+                <text x="142" y="18">SIMULATE</text>
+                <text x="282" y="18">ALIGN</text>
+              </g>
+              <path class="sc-rule" d="M20 27H96M142 27H224M282 27H340"/>
+              <path class="sc-phase phase-1" d="M20 27H96"/>
+              <path class="sc-phase phase-2" d="M142 27H224"/>
+              <path class="sc-phase phase-3" d="M282 27H340"/>
+
+              <!-- Wires & signals -->
+              <path class="sc-wire" d="M98 104H136M224 92C241 92 239 74 258 74M224 116C241 116 239 134 258 134"/>
+              <path class="sc-signal brain-sig-1" pathLength="100" d="M98 104H136"/>
+              <path class="sc-signal brain-sig-2" pathLength="100" d="M224 92C241 92 239 74 258 74"/>
+              <path class="sc-signal brain-sig-3" pathLength="100" d="M224 116C241 116 239 134 258 134"/>
+              <path class="sc-arrow" d="m131 101 4 3-4 3m122-36 4 3-4 3m0 54 4 3-4 3"/>
+
+              <!-- Left Panel: 4D fMRI -->
+              <g class="sc-panel">
+                <rect class="sc-paper" x="16" y="46" width="82" height="114" rx="10"/>
+                <text class="sc-small" x="57" y="63" text-anchor="middle">4D fMRI</text>
+                <g class="sc-net-edges">
+                  <line x1="36" y1="84" x2="56" y2="76"/>
+                  <line x1="56" y1="76" x2="77" y2="85"/>
+                  <line x1="36" y1="84" x2="48" y2="104"/>
+                  <line x1="56" y1="76" x2="66" y2="103"/>
+                  <line x1="48" y1="104" x2="66" y2="103"/>
+                  <line x1="77" y1="85" x2="66" y2="103"/>
+                </g>
+                <g class="brain-nodes">
+                  <circle cx="36" cy="84" r="3.6"/>
+                  <circle cx="56" cy="76" r="4"/>
+                  <circle cx="77" cy="85" r="3.4"/>
+                  <circle cx="48" cy="104" r="3.6"/>
+                  <circle cx="66" cy="103" r="4"/>
+                </g>
+                <path class="sc-wave-bg" d="M26 130 Q36 119 46 130 T66 130 T86 130"/>
+                <path class="sc-wave brain-wave" pathLength="100" d="M26 130 Q36 119 46 130 T66 130 T86 130"/>
+                <rect class="sc-tag-bg" x="30" y="142" width="54" height="12" rx="4"/>
+                <text class="sc-tiny" x="57" y="150.5" text-anchor="middle">BIOSIGNAL</text>
+              </g>
+
+              <!-- Center Panel: Latent World Model -->
+              <g class="sc-panel">
+                <rect class="sc-ring brain-ring" x="130" y="50" width="100" height="108" rx="20"/>
+                <rect class="sc-paper" x="136" y="56" width="88" height="96" rx="15"/>
+                <rect x="136" y="56" width="88" height="96" rx="15" fill="url(#brain-glass)"/>
+                <text class="sc-tiny" x="180" y="72" text-anchor="middle">LATENT STATE</text>
+                <!-- Fast / Slow timescale bars -->
+                <rect class="sc-bar-track" x="148" y="81" width="64" height="12" rx="4"/>
+                <rect class="sc-bar-fill brain-fast" x="148" y="81" width="46" height="12" rx="4"/>
+                <text class="sc-micro" x="153" y="90">fast</text>
+
+                <rect class="sc-bar-track" x="148" y="99" width="64" height="12" rx="4"/>
+                <rect class="sc-bar-fill brain-slow" x="148" y="99" width="56" height="12" rx="4"/>
+                <text class="sc-micro" x="153" y="108">slow</text>
+
+                <text class="sc-label" x="180" y="131" text-anchor="middle">World Model</text>
+                <text class="sc-micro" x="180" y="143" text-anchor="middle">JEPA &#183; tokens</text>
+              </g>
+
+              <!-- Right Top: Rollout Forecast -->
+              <g class="sc-panel">
+                <rect class="sc-paper" x="258" y="46" width="86" height="54" rx="10"/>
+                <text class="sc-small" x="268" y="61">Rollout</text>
+                <text class="sc-tiny" x="335" y="61" text-anchor="end">5 MIN</text>
+                <path class="sc-rule" d="M268 89H334"/>
+                <path class="sc-muted-wave" d="M268 82 Q280 73 292 81"/>
+                <path class="sc-forecast brain-forecast" pathLength="100" d="M292 81 Q304 89 314 76 T334 79"/>
+                <circle class="brain-dot-end" cx="334" cy="79" r="3"/>
+              </g>
+
+              <!-- Right Bottom: Language & Vision Alignment -->
+              <g class="sc-panel">
+                <rect class="sc-paper" x="258" y="108" width="86" height="54" rx="10"/>
+                <text class="sc-small" x="268" y="123">Multimodal</text>
+                <path class="sc-muted-line" d="M268 136H306M268 147H318"/>
+                <path class="sc-align-line brain-align" pathLength="100" d="M268 136H306M268 147H318"/>
+                <g class="brain-check">
+                  <circle class="sc-ok-bg" cx="332" cy="144" r="8"/>
+                  <path class="sc-ok" d="m328.5 144 2.4 2.4 4.6-5"/>
+                </g>
+              </g>
+
+              <!-- Synchronized live captions -->
+              <g class="sc-caption" text-anchor="middle">
+                <text class="cap-1" x="180" y="196">Encode continuous fMRI into latent neural states.</text>
+                <text class="cap-2" x="180" y="196">Roll out dynamics &amp; generalize across subjects.</text>
+                <text class="cap-3" x="180" y="196">Align brain activity with language and vision.</text>
+              </g>
+            </svg>
+
+            <span class="focus-number">01 / NEUROAI &amp; WORLD MODELS</span>
+            <h3>World &amp; Foundation Models for Brain Dynamics</h3>
+            <p class="focus-desc">
+              Learning latent world models and language-aligned foundation models that infer, forecast, and decode individual neural state across naturalistic tasks and clinical cohorts.
+            </p>
+            <div class="focus-papers">
+              <h4>Related papers</h4>
+              <ul>
                 <li>
-                  <strong>Interactive simulation &amp; post-training for agents</strong> &mdash; training and evaluating multi-step, tool-using agents in realistic RL environments with human-in-the-loop user simulation
+                  <a href="#paper-state-of-mind" data-paper-link="paper-state-of-mind">
+                    State of Mind: World Models of Naturalistic Brain Dynamics <span aria-hidden="true">&nearr;</span>
+                  </a>
                 </li>
                 <li>
-                  <strong>Long-horizon agentic memory</strong> &mdash; designing memory representations and maintenance mechanisms that sustain coherent reasoning over evolving, long-term context
+                  <a href="#paper-fmri-lm" data-paper-link="paper-fmri-lm">
+                    fMRI-LM: Language-Aligned fMRI Foundation Model (CVPR 2026) <span aria-hidden="true">&nearr;</span>
+                  </a>
+                </li>
+                <li>
+                  <a href="#paper-more-brain" data-paper-link="paper-more-brain">
+                    MoRE-Brain: Cross-Subject fMRI Visual Decoding (NeurIPS 2025) <span aria-hidden="true">&nearr;</span>
+                  </a>
                 </li>
               </ul>
-            </article>
-          </div>
+            </div>
+          </article>
+
+          <!-- Pillar 2: Reliable & Long-Horizon AI Agents -->
+          <article class="focus-card focus-agents">
+            <svg
+              class="focus-diagram motion-agents"
+              viewBox="0 0 360 212"
+              role="img"
+              aria-labelledby="diag-agents-title diag-agents-desc"
+              focusable="false"
+            >
+              <title id="diag-agents-title">Reliable and long-horizon AI agents</title>
+              <desc id="diag-agents-desc">An illustrative three-phase cycle: retrieve structured long-horizon memory, act and post-train in interactive RL environments with user simulation, and verify scientific claims through deterministic gates.</desc>
+              <defs>
+                <radialGradient id="agents-aura">
+                  <stop stop-color="var(--focus-accent)" stop-opacity="0.16"/>
+                  <stop offset="1" stop-color="var(--focus-accent)" stop-opacity="0"/>
+                </radialGradient>
+                <linearGradient id="agents-glass" x2="1" y2="1">
+                  <stop stop-color="var(--focus-accent)" stop-opacity="0.13"/>
+                  <stop offset="1" stop-color="var(--focus-accent)" stop-opacity="0.02"/>
+                </linearGradient>
+                <pattern id="agents-dots" width="18" height="18" patternUnits="userSpaceOnUse">
+                  <circle cx="9" cy="9" r="0.65" fill="currentColor" opacity="0.12"/>
+                </pattern>
+              </defs>
+              <rect width="360" height="212" fill="url(#agents-dots)"/>
+              <ellipse cx="180" cy="102" rx="146" ry="92" fill="url(#agents-aura)"/>
+
+              <!-- Phase header bar -->
+              <g class="sc-steps">
+                <text x="20" y="18">RECALL</text>
+                <text x="150" y="18">ACT &amp; SIM</text>
+                <text x="278" y="18">VERIFY</text>
+              </g>
+              <path class="sc-rule" d="M20 27H96M150 27H224M278 27H340"/>
+              <path class="sc-phase phase-1" d="M20 27H96"/>
+              <path class="sc-phase phase-2" d="M150 27H224"/>
+              <path class="sc-phase phase-3" d="M278 27H340"/>
+
+              <!-- Wires & signals -->
+              <path class="sc-wire" d="M98 88H138M222 88H258M166 126V144M194 144V126"/>
+              <path class="sc-signal ag-sig-1" pathLength="100" d="M98 88H138"/>
+              <path class="sc-signal ag-sig-loop-down" pathLength="100" d="M166 126V144"/>
+              <path class="sc-signal ag-sig-loop-up" pathLength="100" d="M194 144V126"/>
+              <path class="sc-signal ag-sig-3" pathLength="100" d="M222 88H258"/>
+              <path class="sc-arrow" d="m133 85 4 3-4 3m120-6 4 3-4 3"/>
+
+              <!-- Left Panel: Long-Horizon Memory -->
+              <g class="sc-panel">
+                <rect class="sc-paper" x="16" y="46" width="82" height="114" rx="10"/>
+                <text class="sc-small" x="57" y="63" text-anchor="middle">Memory</text>
+                <g class="sc-net-edges">
+                  <line x1="34" y1="84" x2="58" y2="79"/>
+                  <line x1="58" y1="79" x2="78" y2="96"/>
+                  <line x1="34" y1="84" x2="40" y2="112"/>
+                  <line x1="40" y1="112" x2="66" y2="120"/>
+                  <line x1="58" y1="79" x2="66" y2="120"/>
+                  <line x1="78" y1="96" x2="66" y2="120"/>
+                </g>
+                <path class="sc-mem-path ag-mem-path" pathLength="100" d="M34 84 L58 79 L66 120"/>
+                <g class="sc-mem-nodes">
+                  <circle class="ag-node-hit" cx="34" cy="84" r="4"/>
+                  <circle class="ag-node-hit" cx="58" cy="79" r="4"/>
+                  <circle class="sc-placeholder" cx="78" cy="96" r="3.5"/>
+                  <circle class="sc-placeholder" cx="40" cy="112" r="3.5"/>
+                  <circle class="ag-node-hit" cx="66" cy="120" r="4"/>
+                </g>
+                <rect class="sc-tag-bg" x="26" y="142" width="62" height="12" rx="4"/>
+                <text class="sc-tiny" x="57" y="150.5" text-anchor="middle">FLAT / GRAPH</text>
+              </g>
+
+              <!-- Center Panel: Tool-Using Agent -->
+              <g class="sc-panel">
+                <rect class="sc-ring ag-ring" x="132" y="44" width="96" height="88" rx="20"/>
+                <rect class="sc-paper" x="138" y="50" width="84" height="76" rx="15"/>
+                <rect x="138" y="50" width="84" height="76" rx="15" fill="url(#agents-glass)"/>
+                <path class="sc-icon" d="m158 72 10 8-10 8"/>
+                <path class="sc-cursor" d="M176 88H194"/>
+                <text class="sc-label" x="180" y="112" text-anchor="middle">LLM Agent</text>
+              </g>
+
+              <!-- Bottom Center: Interactive RL Env & User Sim -->
+              <g class="sc-panel">
+                <rect class="sc-paper" x="124" y="144" width="112" height="28" rx="9"/>
+                <rect class="ag-env-flash" x="124" y="144" width="112" height="28" rx="9"/>
+                <text class="sc-small" x="180" y="161" text-anchor="middle">RL Env &#183; User Sim</text>
+              </g>
+
+              <!-- Right Panel: 5-Gate Audit -->
+              <g class="sc-panel">
+                <rect class="sc-paper" x="258" y="46" width="86" height="114" rx="10"/>
+                <text class="sc-small" x="301" y="63" text-anchor="middle">Claim Audit</text>
+
+                <!-- Gate 1: Plan -->
+                <path class="sc-muted-line" d="M286 83H332"/>
+                <path class="sc-ok" d="m268 82 2.5 2.5 4.8-5"/>
+
+                <!-- Gate 2: Confound (catches bad claim then confirms) -->
+                <path class="sc-muted-line" d="M286 105H328"/>
+                <g class="ag-warn">
+                  <circle class="sc-warn-bg" cx="272" cy="105" r="6.5"/>
+                  <path class="sc-warn" d="m269.5 102.5 5 5m0-5-5 5"/>
+                </g>
+                <path class="sc-ok ag-pass-2" d="m268 104 2.5 2.5 4.8-5"/>
+
+                <!-- Gate 3: Replicate -->
+                <path class="sc-muted-line" d="M286 127H324"/>
+                <circle class="sc-placeholder ag-pend" cx="272" cy="127" r="3"/>
+                <path class="sc-ok ag-pass-3" d="m268 126 2.5 2.5 4.8-5"/>
+
+                <rect class="sc-tag-bg ag-badge" x="268" y="142" width="66" height="12" rx="4"/>
+                <text class="sc-tiny ag-badge" x="301" y="150.5" text-anchor="middle">0% FALSE</text>
+              </g>
+
+              <!-- Synchronized live captions -->
+              <g class="sc-caption" text-anchor="middle">
+                <text class="cap-1" x="180" y="196">Retrieve structured context from long-term memory.</text>
+                <text class="cap-2" x="180" y="196">Post-train &amp; evaluate in interactive RL loops.</text>
+                <text class="cap-3" x="180" y="196">Audit scientific claims with deterministic gates.</text>
+              </g>
+            </svg>
+
+            <span class="focus-number">02 / RELIABLE AI AGENTS</span>
+            <h3>Trustworthy &amp; Long-Horizon AI Agents</h3>
+            <p class="focus-desc">
+              Designing modular long-term memory, interactive user-simulated RL environments, and deterministic verification gates so autonomous agents reason reliably over long horizons.
+            </p>
+            <div class="focus-papers">
+              <h4>Related papers</h4>
+              <ul>
+                <li>
+                  <a href="#paper-confirm" data-paper-link="paper-confirm">
+                    CONFIRM: Governing Scientific Reporting for Agentic Neuroimaging <span aria-hidden="true">&nearr;</span>
+                  </a>
+                </li>
+                <li>
+                  <a href="#paper-unified-mem" data-paper-link="paper-unified-mem">
+                    Does Memory Need Graphs? Unified Dialog Memory (ACL 2026) <span aria-hidden="true">&nearr;</span>
+                  </a>
+                </li>
+                <li>
+                  <a href="#paper-clonemem" data-paper-link="paper-clonemem" data-paper-tab="all">
+                    CloneMem: Benchmarking Long-Term Memory for AI Clones (ACL 2026) <span aria-hidden="true">&nearr;</span>
+                  </a>
+                </li>
+              </ul>
+            </div>
+          </article>
         </div>
       </section>
 
-      <section id="publications" class="section band">
-        <div class="section-inner">
-          <div class="section-heading">
+      <!-- News -->
+      <section id="news" class="section" aria-labelledby="news-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Updates</p>
+            <h2 id="news-title">News</h2>
+          </div>
+        </div>
+
+        <ul class="news-list">
+          <li>
+            <time datetime="2026-11">Nov 2026</time>
             <div>
-              <h2>Publications</h2>
+              Released two new preprints:
+              <a href="#paper-state-of-mind" data-paper-link="paper-state-of-mind"><strong>State of Mind</strong></a>
+              (<em>Spectator</em> brain world model &amp; <em>BrainStateBench</em>) and
+              <a href="#paper-confirm" data-paper-link="paper-confirm"><strong>CONFIRM</strong></a>
+              (deterministic 5-gate governance for scientific agents on <em>NeuroClaimBench</em>).
             </div>
-            <div class="section-controls">
-              <div class="pub-tabs" role="tablist" aria-label="Publication list view">
-                <button
-                  type="button"
-                  class="pub-tab is-active"
-                  role="tab"
-                  id="tab-selected"
-                  aria-selected="true"
-                  aria-controls="panel-selected"
-                  data-pub-tab="selected"
-                >
-                  Selected (5)
-                </button>
-                <button
-                  type="button"
-                  class="pub-tab"
-                  role="tab"
-                  id="tab-all"
-                  aria-selected="false"
-                  aria-controls="panel-all"
-                  tabindex="-1"
-                  data-pub-tab="all"
-                >
-                  Full List (21)
-                </button>
-              </div>
-              <a class="text-link" href="https://scholar.google.com/citations?user=iGde1EAAAAAJ" target="_blank" rel="noopener noreferrer">Full Google Scholar profile</a>
+          </li>
+          <li>
+            <time datetime="2026">2026</time>
+            <div>
+              Three collaborative papers accepted: <strong>OpenBrain</strong> at <em>NeurIPS 2026 (Evaluations &amp; Datasets)</em>,
+              <strong>Scaling ViTs for fMRI</strong> at <em>ICML 2026</em>, and <strong>Staying VIGILant</strong> at <em>ECCV 2026</em>.
             </div>
-          </div>
-
-          <div id="panel-selected" class="pub-panel" role="tabpanel" aria-labelledby="tab-selected">
-            <div class="project-list">
-              <article class="project-card">
-                <div class="project-media">
-                  <video
-                    src="assets/projects/state-of-mind.mp4?v=3"
-                    autoplay
-                    muted
-                    loop
-                    playsinline
-                    preload="metadata"
-                  ></video>
-                </div>
-                <div class="project-body">
-                  <div class="project-meta">
-                    <span class="venue-badge">arXiv 2026</span>
-                    <span class="topic-tag">Brain World Models</span>
-                  </div>
-                  <h3 class="project-title">
-                    <a href="https://yuxiangwei0808.github.io/State-of-Mind/" target="_blank" rel="noopener noreferrer">
-                      State of Mind: Learning and Evaluating World Models of Naturalistic Brain Dynamics
-                    </a>
-                  </h3>
-                  <p class="project-authors">
-                    <span class="author-highlight">Yuxiang Wei</span><sup>&dagger;</sup>, Zundong Wu<sup>&dagger;</sup>, Weiyu Sun<sup>&dagger;</sup>, Qizhen Lan, Yanteng Zhang, Vince D. Calhoun.
-                  </p>
-                  <p class="project-tldr">
-                    Introduces <strong>Spectator</strong>, a JEPA-trained two-timescale linear latent world model, and <strong>BrainStateBench</strong> for naturalistic fMRI&mdash;doubling state-tracking accuracy with stable 5-minute rollouts at &gt;20&times; Transformer speed and zero-shot transfer to 184 individuals.
-                  </p>
-                  <div class="project-links">
-                    <a class="chip-link primary" href="https://yuxiangwei0808.github.io/State-of-Mind/" target="_blank" rel="noopener noreferrer">Project Page</a>
-                    <a class="chip-link" href="https://arxiv.org/abs/2611.28508" target="_blank" rel="noopener noreferrer">Paper</a>
-                    <a class="chip-link" href="https://github.com/yuxiangwei0808/State-of-Mind" target="_blank" rel="noopener noreferrer">Code</a>
-                    <a class="chip-link" href="https://huggingface.co/stanjsx/Spectator" target="_blank" rel="noopener noreferrer">HuggingFace</a>
-                  </div>
-                </div>
-              </article>
-
-              <article class="project-card">
-                <div class="project-media">
-                  <video
-                    src="assets/projects/fmri-lm.mp4?v=3"
-                    autoplay
-                    muted
-                    loop
-                    playsinline
-                    preload="metadata"
-                  ></video>
-                </div>
-                <div class="project-body">
-                  <div class="project-meta">
-                    <span class="venue-badge">CVPR 2026</span>
-                    <span class="topic-tag">Multimodal Foundation Models</span>
-                  </div>
-                  <h3 class="project-title">
-                    <a href="https://openaccess.thecvf.com/content/CVPR2026/html/Wei_fMRI-LM_Towards_a_Universal_Foundation_Model_for_Language-Aligned_fMRI_Understanding_CVPR_2026_paper.html" target="_blank" rel="noopener noreferrer">
-                      fMRI-LM: Towards a Universal Foundation Model for Language-Aligned fMRI Understanding
-                    </a>
-                  </h3>
-                  <p class="project-authors">
-                    <span class="author-highlight">Yuxiang Wei</span>, Yanteng Zhang, Xi Xiao, Chengxuan Qian, Tianyang Wang, Vince D. Calhoun.
-                  </p>
-                  <p class="project-tldr">
-                    Pretrains a text-aligned fMRI tokenizer on 50,000+ scans to map brain dynamics into discrete tokens and post-trains an LLM across multi-paradigm instructions for universal neural understanding, reasoning, and few-shot transfer.
-                  </p>
-                  <div class="project-links">
-                    <a class="chip-link" href="https://openaccess.thecvf.com/content/CVPR2026/html/Wei_fMRI-LM_Towards_a_Universal_Foundation_Model_for_Language-Aligned_fMRI_Understanding_CVPR_2026_paper.html" target="_blank" rel="noopener noreferrer">Paper</a>
-                    <a class="chip-link" href="https://github.com/yuxiangwei0808/fMRI-LM" target="_blank" rel="noopener noreferrer">Code</a>
-                  </div>
-                </div>
-              </article>
-
-              <article class="project-card">
-                <div class="project-media">
-                  <video
-                    src="assets/projects/confirm.mp4?v=3"
-                    autoplay
-                    muted
-                    loop
-                    playsinline
-                    preload="metadata"
-                  ></video>
-                </div>
-                <div class="project-body">
-                  <div class="project-meta">
-                    <span class="venue-badge">arXiv 2026</span>
-                    <span class="topic-tag">Trustworthy Scientific Agents</span>
-                  </div>
-                  <h3 class="project-title">
-                    <a href="https://yuxiangwei0808.github.io/CONFIRM/" target="_blank" rel="noopener noreferrer">
-                      CONFIRM: Governing Scientific Reporting for Trustworthy Agentic Neuroimaging
-                    </a>
-                  </h3>
-                  <p class="project-authors">
-                    <span class="author-highlight">Yuxiang Wei</span>, Lijing Zhu, Qizhen Lan, Yanteng Zhang, Vince D. Calhoun.
-                  </p>
-                  <p class="project-tldr">
-                    Governs autonomous research agents on <strong>NeuroClaimBench</strong> (489 executable claims) by separating execution from claim reporting via frozen analysis plans and five deterministic verification gates, cutting false support on confounded controls from 23&ndash;38% to 0%.
-                  </p>
-                  <div class="project-links">
-                    <a class="chip-link primary" href="https://yuxiangwei0808.github.io/CONFIRM/" target="_blank" rel="noopener noreferrer">Project Page</a>
-                    <a class="chip-link" href="https://arxiv.org/abs/2611.01449" target="_blank" rel="noopener noreferrer">Paper</a>
-                    <a class="chip-link" href="https://github.com/yuxiangwei0808/CONFIRM" target="_blank" rel="noopener noreferrer">Code</a>
-                    <a class="chip-link" href="https://huggingface.co/datasets/stanjsx/NeuroClaimBench" target="_blank" rel="noopener noreferrer">Dataset</a>
-                  </div>
-                </div>
-              </article>
-
-              <article class="project-card">
-                <div class="project-media">
-                  <video
-                    src="assets/projects/more-brain.mp4?v=3"
-                    autoplay
-                    muted
-                    loop
-                    playsinline
-                    preload="metadata"
-                  ></video>
-                </div>
-                <div class="project-body">
-                  <div class="project-meta">
-                    <span class="venue-badge">NeurIPS 2025</span>
-                    <span class="topic-tag">Generative Brain Decoding</span>
-                  </div>
-                  <h3 class="project-title">
-                    <a href="https://proceedings.neurips.cc/paper_files/paper/2025/hash/50ea4dbd1cff6bd3daef939eff10c092-Abstract-Conference.html" target="_blank" rel="noopener noreferrer">
-                      MoRE-Brain: Routed Mixture of Experts for Interpretable and Generalizable Cross-Subject fMRI Visual Decoding
-                    </a>
-                  </h3>
-                  <p class="project-authors">
-                    <span class="author-highlight">Yuxiang Wei</span>, Yanteng Zhang, Xi Xiao, Tianyang Wang, Xiao Wang, Vince D. Calhoun.
-                  </p>
-                  <p class="project-tldr">
-                    Routes voxel activity through an interpretable hierarchical Mixture-of-Experts encoder with dynamic time-and-space diffusion conditioning, reconstructing visual stimuli while adapting to new subjects with ~90% fewer trainable parameters.
-                  </p>
-                  <div class="project-links">
-                    <a class="chip-link" href="https://proceedings.neurips.cc/paper_files/paper/2025/hash/50ea4dbd1cff6bd3daef939eff10c092-Abstract-Conference.html" target="_blank" rel="noopener noreferrer">Paper</a>
-                    <a class="chip-link" href="https://github.com/yuxiangwei0808/MoRE-Brain" target="_blank" rel="noopener noreferrer">Code</a>
-                  </div>
-                </div>
-              </article>
-
-              <article class="project-card">
-                <div class="project-media">
-                  <video
-                    src="assets/projects/unified-mem.mp4?v=3"
-                    autoplay
-                    muted
-                    loop
-                    playsinline
-                    preload="metadata"
-                  ></video>
-                </div>
-                <div class="project-body">
-                  <div class="project-meta">
-                    <span class="venue-badge">ACL Main 2026</span>
-                    <span class="topic-tag">Long-Term Agent Memory</span>
-                  </div>
-                  <h3 class="project-title">
-                    <a href="https://aclanthology.org/2026.acl-long.1232/" target="_blank" rel="noopener noreferrer">
-                      Does Memory Need Graphs? A Unified Framework and Empirical Analysis for Long-Term Dialog Memory
-                    </a>
-                  </h3>
-                  <p class="project-authors">
-                    Sen Hu<sup>&dagger;</sup>, <span class="author-highlight">Yuxiang Wei</span><sup>&dagger;</sup>, Jiaxin Ran<sup>&dagger;</sup>, et al.
-                  </p>
-                  <p class="project-tldr">
-                    Decomposes LLM agent memory into modular extraction, indexing, and retrieval stages&mdash;revealing when relational graph structures genuinely aid multi-hop reasoning versus strong flat and entity-centric baselines.
-                  </p>
-                  <div class="project-links">
-                    <a class="chip-link" href="https://aclanthology.org/2026.acl-long.1232/" target="_blank" rel="noopener noreferrer">Paper</a>
-                    <a class="chip-link" href="https://github.com/AvatarMemory/UnifiedMem" target="_blank" rel="noopener noreferrer">Code</a>
-                  </div>
-                </div>
-              </article>
+          </li>
+          <li>
+            <time datetime="2026-08">Summer 2026</time>
+            <div>
+              Completed my research internship at <strong>Handshake AI</strong> (San Francisco, CA), hosted by
+              <a href="https://www.linkedin.com/in/cgnorthcutt/" target="_blank" rel="noopener noreferrer">Curtis Northcutt</a>,
+              building interactive coding benchmarks with user simulation and RL post-training pipelines.
             </div>
-
-            <div class="selected-footer">
-              <p class="publication-note"><sup>&dagger;</sup> Equal contribution.</p>
-              <button type="button" class="text-button" data-switch-tab="all">View all 21 publications &rarr;</button>
+          </li>
+          <li>
+            <time datetime="2026">2026</time>
+            <div>
+              Two co-first-author papers on long-term agent memory&mdash;<a href="#paper-unified-mem" data-paper-link="paper-unified-mem"><strong>UnifiedMem</strong></a>
+              and <a href="#paper-clonemem" data-paper-link="paper-clonemem" data-paper-tab="all"><strong>CloneMem</strong></a>&mdash;accepted to
+              <em>ACL 2026 Main</em>.
             </div>
-          </div>
+          </li>
+          <li>
+            <time datetime="2026">2026</time>
+            <div>
+              <a href="#paper-fmri-lm" data-paper-link="paper-fmri-lm"><strong>fMRI-LM</strong></a> accepted to <em>CVPR 2026</em>
+              and awarded the <em>CVPR Travel Award</em>; additional papers accepted to <em>ICASSP 2026 (Oral)</em>, <em>WACV 2026</em>, and <em>IEEE TBME</em>.
+            </div>
+          </li>
+        </ul>
 
-          <div id="panel-all" class="pub-panel" role="tabpanel" aria-labelledby="tab-all" hidden>
-          <div class="publication-group">
-            <h3>fMRI Representation and Foundation Models</h3>
-            <p class="publication-group-summary">
-              Latent world models, language-aligned foundation models, vision transformers, and sequence-modeling
-              approaches for naturalistic brain dynamics, representation learning, and whole-brain MRI analysis.
-            </p>
-            <ol class="publication-list">
-              <li>
-                <strong><a href="https://arxiv.org/abs/2611.28508" target="_blank" rel="noopener noreferrer">State of Mind: Learning and Evaluating World Models of Naturalistic Brain Dynamics.</a></strong>
-                <span class="author-highlight">Yuxiang Wei</span><sup>&dagger;</sup>, Zundong Wu<sup>&dagger;</sup>, Weiyu Sun<sup>&dagger;</sup>, Qizhen Lan, Yanteng Zhang, Vince D. Calhoun.
-                <em>arXiv preprint</em>, 2026.
-              </li>
-              <li>
-                <strong><a href="https://arxiv.org/abs/2611.05348" target="_blank" rel="noopener noreferrer">OpenBrain: An Auditable Generated-Label Release for Whole-Brain MRI Parcellation.</a></strong>
-                Qizhen Lan, Yu-Chun Hsu, <span class="author-highlight">Yuxiang Wei</span>, Lijing Zhu, Zenan Sun, Liang He, Lishan Yu, Xiaoqian Jiang.
-                <em>NeurIPS (Evaluations and Datasets Track)</em>, 2026.
-              </li>
-              <li>
-                <strong><a href="https://arxiv.org/abs/2510.13768" target="_blank" rel="noopener noreferrer">Scaling Vision Transformers for Functional MRI with Flat Maps.</a></strong>
-                Connor Lane, Mihir Tripathy, <span class="author-highlight">Yuxiang Wei</span>, Paul S. Scotti, et al.
-                <em>ICML</em>, 2026.
-              </li>
-              <li>
-                <strong><a href="https://openaccess.thecvf.com/content/CVPR2026/html/Wei_fMRI-LM_Towards_a_Universal_Foundation_Model_for_Language-Aligned_fMRI_Understanding_CVPR_2026_paper.html" target="_blank" rel="noopener noreferrer">fMRI-LM: Towards a Universal Foundation Model for Language-Aligned fMRI Understanding.</a></strong>
-                <span class="author-highlight">Yuxiang Wei</span>, Yanteng Zhang, Xi Xiao, Chengxuan Qian, Tianyang Wang, Vince D. Calhoun.
-                <em>CVPR</em>, 2026.
-              </li>
-              <li>
-                <strong><a href="https://doi.org/10.1007/978-3-031-90252-9_6" target="_blank" rel="noopener noreferrer">Hierarchical Spatio-Temporal State-Space Modeling for fMRI Analysis.</a></strong>
-                <span class="author-highlight">Yuxiang Wei</span>, Anees Abrol, Vince D. Calhoun.
-                <em>RECOMB</em>, 2025.
-              </li>
-            </ol>
-          </div>
-
-          <div class="publication-group">
-            <h3>Generative Brain Decoding</h3>
-            <p class="publication-group-summary">
-              Generative models that reconstruct visual stimuli from fMRI while improving
-              interpretability and cross-subject generalization.
-            </p>
-            <ol class="publication-list">
-              <li>
-                <strong><a href="https://proceedings.neurips.cc/paper_files/paper/2025/hash/50ea4dbd1cff6bd3daef939eff10c092-Abstract-Conference.html" target="_blank" rel="noopener noreferrer">MoRE-Brain: Routed Mixture of Experts for Interpretable and Generalizable Cross-Subject fMRI Visual Decoding.</a></strong>
-                <span class="author-highlight">Yuxiang Wei</span>, Yanteng Zhang, Xi Xiao, Tianyang Wang, Xiao Wang, Vince D. Calhoun.
-                <em>NeurIPS</em>, 2025.
-              </li>
-            </ol>
-          </div>
-
-          <div class="publication-group">
-            <h3>Trustworthy Scientific Agents</h3>
-            <p class="publication-group-summary">
-              Governance and verification frameworks for autonomous LLM scientific agents, separating analysis
-              execution from claim reporting via pre-specified plans and deterministic checks.
-            </p>
-            <ol class="publication-list">
-              <li>
-                <strong><a href="https://arxiv.org/abs/2611.01449" target="_blank" rel="noopener noreferrer">CONFIRM: Governing Scientific Reporting for Trustworthy Agentic Neuroimaging.</a></strong>
-                <span class="author-highlight">Yuxiang Wei</span>, Lijing Zhu, Qizhen Lan, Yanteng Zhang, Vince D. Calhoun.
-                <em>arXiv preprint</em>, 2026.
-              </li>
-            </ol>
-          </div>
-
-          <div class="publication-group">
-            <h3>Long-Term Memory Benchmarks for LLM Agents</h3>
-            <p class="publication-group-summary">
-              Evaluation frameworks for dialog memory and AI-clone memory that test whether
-              agents can retrieve, maintain, and reason over long-horizon personal context.
-            </p>
-            <ol class="publication-list">
-              <li>
-                <strong><a href="https://aclanthology.org/2026.acl-long.1232/" target="_blank" rel="noopener noreferrer">Does Memory Need Graphs? A Unified Framework and Empirical Analysis for Long-Term Dialog Memory.</a></strong>
-                Sen Hu<sup>&dagger;</sup>, <span class="author-highlight">Yuxiang Wei</span><sup>&dagger;</sup>, Jiaxin Ran<sup>&dagger;</sup>, et al.
-                <em>ACL Main</em>, 2026.
-              </li>
-              <li>
-                <strong><a href="https://aclanthology.org/2026.acl-long.1549/" target="_blank" rel="noopener noreferrer">CloneMem: Benchmarking Long-Term Memory for AI Clones.</a></strong>
-                Sen Hu<sup>&dagger;</sup>, Zhiyu Zhang<sup>&dagger;</sup>, <span class="author-highlight">Yuxiang Wei</span><sup>&dagger;</sup>, Xueran Han, et al.
-                <em>ACL Main</em>, 2026.
-              </li>
-            </ol>
-          </div>
-
-          <div class="publication-group">
-            <h3>Clinical Neuroimaging and Alzheimer's Disease</h3>
-            <p class="publication-group-summary">
-              Multimodal neuroimaging and dynamic connectivity models for early Alzheimer's
-              diagnosis, risk assessment, and interpretable clinical biomarkers.
-            </p>
-            <ol class="publication-list">
-              <li>
-                <strong><a href="https://openaccess.thecvf.com/content/WACV2026/html/Wei_4D_Multimodal_Co-attention_Fusion_Network_with_Latent_Contrastive_Alignment_for_WACV_2026_paper.html" target="_blank" rel="noopener noreferrer">4D Multimodal Co-attention Fusion Network with Latent Contrastive Alignment for Alzheimer's Diagnosis.</a></strong>
-                <span class="author-highlight">Yuxiang Wei</span>, Yanteng Zhang, Xi Xiao, Tianyang Wang, Xiao Wang, Vince D. Calhoun.
-                <em>WACV</em>, 2026.
-              </li>
-              <li>
-                <strong><a href="https://doi.org/10.1109/ICASSP55912.2026.11462765" target="_blank" rel="noopener noreferrer">Spatiotemporal State Space Modeling of Dynamic Brain Connectivity in Cognitively Normal Individuals at Risk for Alzheimer's Disease.</a></strong>
-                <span class="author-highlight">Yuxiang Wei</span>, Anees Abrol, Deqiang Qiu, James Lah, Allan I. Levey, Vince D. Calhoun.
-                <em>ICASSP Oral</em>, 2026.
-              </li>
-              <li>
-                <strong><a href="https://doi.org/10.1109/TBME.2025.3597261" target="_blank" rel="noopener noreferrer">From Symptomatic to Pre-Symptomatic: Adaptive Knowledge Distillation for Early Alzheimer's Detection Using Functional MRI.</a></strong>
-                <span class="author-highlight">Yuxiang Wei</span>, Anees Abrol, James Lah, Allan I. Levey, Vince D. Calhoun.
-                <em>IEEE Transactions on Biomedical Engineering</em>, 2026.
-              </li>
-              <li>
-                <strong><a href="https://doi.org/10.1007/978-3-032-31654-7_5" target="_blank" rel="noopener noreferrer">Learning Cognitive-Aware Representations for Imaging-Based Diagnosis of Alzheimer's Disease.</a></strong>
-                Huan Yu, Yanteng Zhang, <span class="author-highlight">Yuxiang Wei</span>, Yibing Fu, Siyuan Mei, Qiang Liu, Vince D. Calhoun.
-                <em>ICPR</em>, 2026.
-              </li>
-            </ol>
-          </div>
-
-          <div class="publication-group">
-            <h3>General Deep Learning and Applied AI</h3>
-            <p class="publication-group-summary">
-              Broader deep learning work across multimodal alignment, causal uplift modeling, visual recognition,
-              prompt tuning, and domain-specific AI benchmarks.
-            </p>
-            <ol class="publication-list">
-              <li>
-                <strong><a href="https://doi.org/10.1007/978-3-032-37232-1_16" target="_blank" rel="noopener noreferrer">Staying VIGILant: Mitigating Visual Laziness via Counterfactual Visual Alignment in MLLMs.</a></strong>
-                Xi Xiao<sup>&dagger;</sup>, Chen Liu<sup>&dagger;</sup>, Chih-Ting Liao, Yunbei Zhang, Qizhen Lan, <span class="author-highlight">Yuxiang Wei</span>, Lin Zhao, Janet Wang, Jianyang Gu, Muchao Ye, Tianyang Wang, Hao Xu.
-                <em>ECCV</em>, 2026.
-              </li>
-              <li>
-                <strong><a href="https://openaccess.thecvf.com/content/WACV2026/html/Xiao_RoadBench_A_Vision-Language_Foundation_Model_and_Benchmark_for_Road_Damage_WACV_2026_paper.html" target="_blank" rel="noopener noreferrer">RoadBench: A Vision-Language Foundation Model and Benchmark for Road Damage Understanding.</a></strong>
-                Xi Xiao<sup>&dagger;</sup>, Yunbei Zhang<sup>&dagger;</sup>, Janet Wang, Lin Zhao, <span class="author-highlight">Yuxiang Wei</span>, et al.
-                <em>WACV</em>, 2026.
-              </li>
-              <li>
-                <strong><a href="https://doi.org/10.1145/3746027.3754858" target="_blank" rel="noopener noreferrer">Visual Instance-aware Prompt Tuning.</a></strong>
-                Xi Xiao<sup>&dagger;</sup>, Yunbei Zhang<sup>&dagger;</sup>, Xingjian Li, Tianyang Wang, Xiao Wang, <span class="author-highlight">Yuxiang Wei</span>, Jihun Hamm, Min Xu.
-                <em>ACM Multimedia</em>, 2025.
-              </li>
-              <li>
-                <strong><a href="https://arxiv.org/abs/2408.12803" target="_blank" rel="noopener noreferrer">Multi-Treatment Multi-Task Uplift Modeling for Enhancing User Growth.</a></strong>
-                <span class="author-highlight">Yuxiang Wei</span>, Zhaoxin Qiu, Yingjie Li, Yuke Sun, Xiaoling Li.
-                <em>Neurocomputing</em>, accepted.
-              </li>
-              <li>
-                <strong><a href="https://doi.org/10.1016/j.engappai.2023.105975" target="_blank" rel="noopener noreferrer">Wavelet Integrated Attention Network with Multi-Resolution Frequency Learning for Mixed-Type Wafer Defect Recognition.</a></strong>
-                <span class="author-highlight">Yuxiang Wei</span>, Huan Wang.
-                <em>Engineering Applications of Artificial Intelligence</em>, 2023.
-              </li>
-              <li>
-                <strong><a href="https://doi.org/10.1007/978-3-031-47292-3_15" target="_blank" rel="noopener noreferrer">A Deep Network for Explainable Prediction of Non-imaging Phenotypes Using Anatomical Multi-view Data.</a></strong>
-                <span class="author-highlight">Yuxiang Wei</span>, Yuqian Chen, Tengfei Xue, Leo Zekelman, Nikos Makris, Yogesh Rathi, Weidong Cai, Fan Zhang, Lauren J. O'Donnell.
-                <em>MICCAI Workshop</em>, 2023.
-              </li>
-              <li>
-                <strong><a href="https://doi.org/10.1109/TSM.2022.3156583" target="_blank" rel="noopener noreferrer">Mixed-Type Wafer Defect Recognition with Multi-Scale Information Fusion Transformer.</a></strong>
-                <span class="author-highlight">Yuxiang Wei</span>, Huan Wang.
-                <em>IEEE Transactions on Semiconductor Manufacturing</em>, 2022.
-              </li>
-              <li>
-                <strong><a href="https://doi.org/10.1109/TIM.2022.3178498" target="_blank" rel="noopener noreferrer">Mixed-type Wafer Defect Pattern Recognition Framework based on Multi-faceted Dynamic Convolution.</a></strong>
-                <span class="author-highlight">Yuxiang Wei</span>, Huan Wang.
-                <em>IEEE Transactions on Instrumentation and Measurement</em>, 2022.
-              </li>
-            </ol>
-            <p class="publication-note"><sup>&dagger;</sup> Equal contribution.</p>
-          </div>
-          </div>
-        </div>
-      </section>
-
-      <section id="experience" class="section">
-        <div class="section-inner two-column">
-          <div>
-            <p class="eyebrow">Experience</p>
-            <h2>Research and applied machine learning</h2>
-          </div>
-          <div class="timeline">
-            <article>
-              <div class="timeline-date">2023 - Present</div>
-              <h3>Graduate Research Assistant | TReNDS Center, Georgia Tech</h3>
-              <p>
-                Developed fMRI foundation and visual decoding models, along with state-space
-                and knowledge-distillation methods for dynamic brain connectivity and early Alzheimer's risk analysis.
-              </p>
-            </article>
-            <article>
-              <div class="timeline-date">Summer 2026</div>
-              <h3>Research Intern | Handshake AI</h3>
-              <p class="experience-meta">
-                Host by: <a href="https://www.linkedin.com/in/cgnorthcutt/" target="_blank" rel="noopener noreferrer">Curtis Northcutt</a>
-              </p>
-              <p>
-                Building interactive coding benchmarks with user simulation.
-              </p>
-            </article>
-            <article>
-              <div class="timeline-date">Summer 2025</div>
-              <h3>Applied Scientist Intern | Amazon</h3>
-              <p class="experience-meta">
-                Host by: <a href="https://www.linkedin.com/in/wei-richard-sun-3b547124/" target="_blank" rel="noopener noreferrer">Richard Sun</a>
-              </p>
-              <p>
-                Built graph-aware time-series forecasting models and spatiotemporal
-                diffusion methods for probabilistic forecasts across large node graphs.
-              </p>
-            </article>
-            <article>
-              <div class="timeline-date">Summer 2024</div>
-              <h3>Applied Scientist Intern | Tencent</h3>
-              <p class="experience-meta">Host by: Serlin Li</p>
-              <p>
-                Designed multi-treatment, multi-task uplift modeling methods for user
-                growth and robust uplift prediction under biased data collection.
-              </p>
-            </article>
-            <article>
-              <div class="timeline-date">2022 - 2023</div>
-              <h3>Undergraduate Research Assistant | Golby Lab, Harvard Medical School</h3>
-              <p class="experience-meta">
-                Host by: <a href="https://hst.mit.edu/faculty-research/faculty/odonnell-lauren" target="_blank" rel="noopener noreferrer">Lauren O'Donnell</a>
-              </p>
-              <p>
-                Developed multi-view learning models for tabular diffusion MRI analysis,
-                using white matter and gray matter features to predict brain-based phenotypes.
-              </p>
-            </article>
-            <article>
-              <div class="timeline-date">Spring 2022</div>
-              <h3>Machine Learning Intern | HPC-AI Tech</h3>
-              <p class="experience-meta">
-                Host by: <a href="https://www.comp.nus.edu.sg/~youy/" target="_blank" rel="noopener noreferrer">You Yang</a>
-              </p>
-              <p>
-                Contributed to ColossalAI, an open-source distributed deep learning system,
-                by building Ray-based elastic training components and supporting Docker and Kubernetes deployment.
-              </p>
-            </article>
-            <article>
-              <div class="timeline-date">2020 - 2022</div>
-              <h3>Undergraduate Research Assistant | Tsinghua University</h3>
-              <p class="experience-meta">
-                Host by: <a href="https://scholar.google.com/citations?user=Um0g-XMAAAAJ&hl=zh-CN" target="_blank" rel="noopener noreferrer">Huan Wang</a>
-              </p>
-              <p>
-                Developed transformer, convolutional, and autoencoder-based models for
-                multi-label wafer defect recognition, including wavelet-based neural network components.
-              </p>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <section id="awards" class="section band">
-        <div class="section-inner two-column">
-          <div>
-            <p class="eyebrow">Awards</p>
-            <h2>Travel Awards and Grants</h2>
-          </div>
-          <ul class="awards-list" aria-label="Awards">
-            <li>CVPR Travel Award, 2026</li>
-            <li>Georgia Tech SGA Conference Fund, 2025, 2026</li>
-            <li>RECOMB Student Travel Grant, 2025</li>
-          </ul>
-        </div>
-      </section>
-
-      <section id="service" class="section" aria-labelledby="service-heading">
-        <div class="section-inner two-column">
-          <div>
-            <h2 id="service-heading">Service &amp; Contributions</h2>
-          </div>
-          <ul class="service-list">
-            <li><strong>Conference reviewer:</strong> NeurIPS, CVPR, ECCV, ICASSP, WACV, and MICCAI.</li>
-            <li><strong>Journal reviewer:</strong> TMI, TNNLS, and EAAI.</li>
+        <details class="disclosure">
+          <summary>Earlier updates <span>4 more</span></summary>
+          <ul class="news-list">
             <li>
-              Contributed the <a href="https://github.com/harbor-framework/terminal-bench-science/tree/main/tasks/life-sciences/neuroscience/mri-harmonization" target="_blank" rel="noopener noreferrer">mri-harmonization</a>
-              task to Terminal-Bench-Science.
+              <time datetime="2025-12">Dec 2025</time>
+              <div>
+                Presented <a href="#paper-more-brain" data-paper-link="paper-more-brain"><strong>MoRE-Brain</strong></a> at <em>NeurIPS 2025</em>
+                and began long-term agentic memory research collaboration with <strong>Quanta Alpha</strong>.
+              </div>
+            </li>
+            <li>
+              <time datetime="2025-08">Summer 2025</time>
+              <div>
+                Completed my Applied Scientist internship at <strong>Amazon</strong> (Austin, TX), working on graph-aware Transformers
+                and spatiotemporal diffusion for probabilistic forecasting.
+              </div>
+            </li>
+            <li>
+              <time datetime="2025-05">May 2025</time>
+              <div>
+                Earned my M.S. in Electrical &amp; Computer Engineering from Georgia Tech; presented at <em>RECOMB 2025</em> with a Student Travel Grant.
+              </div>
+            </li>
+            <li>
+              <time datetime="2024-08">Summer 2024</time>
+              <div>
+                Completed my Applied Scientist internship at <strong>Tencent</strong> (Shenzhen), designing multi-treatment causal uplift models
+                (<a href="https://arxiv.org/abs/2408.12803" target="_blank" rel="noopener noreferrer">accepted at <em>Neurocomputing</em></a>).
+              </div>
             </li>
           </ul>
+        </details>
+      </section>
+
+      <!-- Publications -->
+      <section id="publications" class="section" aria-labelledby="publications-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Publications</p>
+            <h2 id="publications-title">Selected &amp; Full List</h2>
+          </div>
+          <div class="section-controls">
+            <div class="pub-tabs" role="tablist" aria-label="Publication list view">
+              <button
+                type="button"
+                class="pub-tab is-active"
+                role="tab"
+                id="tab-selected"
+                aria-selected="true"
+                aria-controls="panel-selected"
+                data-pub-tab="selected"
+              >
+                Selected (5)
+              </button>
+              <button
+                type="button"
+                class="pub-tab"
+                role="tab"
+                id="tab-all"
+                aria-selected="false"
+                aria-controls="panel-all"
+                tabindex="-1"
+                data-pub-tab="all"
+              >
+                Full List (21)
+              </button>
+            </div>
+            <a class="text-link" href="https://scholar.google.com/citations?user=iGde1EAAAAAJ" target="_blank" rel="noopener noreferrer">
+              Google Scholar &nearr;
+            </a>
+          </div>
+        </div>
+
+        <!-- Panel 1: Selected (5) -->
+        <div id="panel-selected" class="pub-panel" role="tabpanel" aria-labelledby="tab-selected">
+          <div class="project-list">
+            <article class="project-card" id="paper-state-of-mind">
+              <div class="project-media">
+                <video
+                  src="assets/projects/state-of-mind.mp4?v=3"
+                  poster="assets/projects/state-of-mind-poster.webp"
+                  autoplay
+                  muted
+                  loop
+                  playsinline
+                  preload="metadata"
+                  aria-label="Conceptual animation for State of Mind showing Infer, Rollout, and Update stages"
+                ></video>
+              </div>
+              <div class="project-body">
+                <div class="project-meta">
+                  <span class="venue-badge">arXiv 2026</span>
+                  <span class="topic-tag">Brain World Models</span>
+                </div>
+                <h3 class="project-title">
+                  <a href="https://yuxiangwei0808.github.io/State-of-Mind/" target="_blank" rel="noopener noreferrer">
+                    State of Mind: Learning and Evaluating World Models of Naturalistic Brain Dynamics
+                  </a>
+                </h3>
+                <p class="project-authors">
+                  <span class="author-highlight">Yuxiang Wei</span><sup>&dagger;</sup>, Zundong Wu<sup>&dagger;</sup>, Weiyu Sun<sup>&dagger;</sup>, Qizhen Lan, Yanteng Zhang, Vince D. Calhoun.
+                </p>
+                <p class="project-tldr">
+                  Introduces <strong>Spectator</strong>, a JEPA-trained two-timescale linear latent world model, and <strong>BrainStateBench</strong> for naturalistic fMRI&mdash;doubling state-tracking accuracy with stable 5-minute rollouts at &gt;20&times; Transformer speed and zero-shot transfer to 184 individuals.
+                </p>
+                <div class="project-links">
+                  <a class="chip-link primary" href="https://yuxiangwei0808.github.io/State-of-Mind/" target="_blank" rel="noopener noreferrer">Project Page</a>
+                  <a class="chip-link" href="https://arxiv.org/abs/2611.28508" target="_blank" rel="noopener noreferrer">Paper</a>
+                  <a class="chip-link" href="https://github.com/yuxiangwei0808/State-of-Mind" target="_blank" rel="noopener noreferrer">Code</a>
+                  <a class="chip-link" href="https://huggingface.co/stanjsx/Spectator" target="_blank" rel="noopener noreferrer">HuggingFace</a>
+                  <button type="button" class="chip-link chip-cite" data-bib-toggle="bib-state-of-mind" aria-expanded="false">BibTeX</button>
+                </div>
+                <div class="bib-drawer" id="bib-state-of-mind" hidden>
+                  <pre><code>@article{wei2026stateofmind,
+  title   = {State of Mind: Learning and Evaluating World Models of Naturalistic Brain Dynamics},
+  author  = {Wei, Yuxiang and Wu, Zundong and Sun, Weiyu and Lan, Qizhen and Zhang, Yanteng and Calhoun, Vince D.},
+  journal = {arXiv preprint arXiv:2611.28508},
+  year    = {2026}
+}</code></pre>
+                  <button type="button" class="bib-copy" data-copy-target="bib-state-of-mind">Copy</button>
+                </div>
+              </div>
+            </article>
+
+            <article class="project-card" id="paper-fmri-lm">
+              <div class="project-media">
+                <video
+                  src="assets/projects/fmri-lm.mp4?v=3"
+                  poster="assets/projects/fmri-lm-poster.webp"
+                  autoplay
+                  muted
+                  loop
+                  playsinline
+                  preload="metadata"
+                  aria-label="Conceptual animation for fMRI-LM mapping 4D fMRI scans into language reasoning tokens"
+                ></video>
+              </div>
+              <div class="project-body">
+                <div class="project-meta">
+                  <span class="venue-badge">CVPR 2026</span>
+                  <span class="topic-tag">Multimodal Foundation Models</span>
+                </div>
+                <h3 class="project-title">
+                  <a href="https://openaccess.thecvf.com/content/CVPR2026/html/Wei_fMRI-LM_Towards_a_Universal_Foundation_Model_for_Language-Aligned_fMRI_Understanding_CVPR_2026_paper.html" target="_blank" rel="noopener noreferrer">
+                    fMRI-LM: Towards a Universal Foundation Model for Language-Aligned fMRI Understanding
+                  </a>
+                </h3>
+                <p class="project-authors">
+                  <span class="author-highlight">Yuxiang Wei</span>, Yanteng Zhang, Xi Xiao, Chengxuan Qian, Tianyang Wang, Vince D. Calhoun.
+                </p>
+                <p class="project-tldr">
+                  Pretrains a text-aligned fMRI tokenizer on 50,000+ scans to map brain dynamics into discrete tokens and post-trains an LLM across multi-paradigm instructions for universal neural understanding, reasoning, and few-shot transfer.
+                </p>
+                <div class="project-links">
+                  <a class="chip-link primary" href="https://openaccess.thecvf.com/content/CVPR2026/html/Wei_fMRI-LM_Towards_a_Universal_Foundation_Model_for_Language-Aligned_fMRI_Understanding_CVPR_2026_paper.html" target="_blank" rel="noopener noreferrer">Paper</a>
+                  <a class="chip-link" href="https://github.com/yuxiangwei0808/fMRI-LM" target="_blank" rel="noopener noreferrer">Code</a>
+                  <button type="button" class="chip-link chip-cite" data-bib-toggle="bib-fmri-lm" aria-expanded="false">BibTeX</button>
+                </div>
+                <div class="bib-drawer" id="bib-fmri-lm" hidden>
+                  <pre><code>@inproceedings{wei2026fmrilm,
+  title     = {fMRI-LM: Towards a Universal Foundation Model for Language-Aligned fMRI Understanding},
+  author    = {Wei, Yuxiang and Zhang, Yanteng and Xiao, Xi and Qian, Chengxuan and Wang, Tianyang and Calhoun, Vince D.},
+  booktitle = {Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},
+  year      = {2026}
+}</code></pre>
+                  <button type="button" class="bib-copy" data-copy-target="bib-fmri-lm">Copy</button>
+                </div>
+              </div>
+            </article>
+
+            <article class="project-card" id="paper-confirm">
+              <div class="project-media">
+                <video
+                  src="assets/projects/confirm.mp4?v=3"
+                  poster="assets/projects/confirm-poster.webp"
+                  autoplay
+                  muted
+                  loop
+                  playsinline
+                  preload="metadata"
+                  aria-label="Conceptual animation for CONFIRM 5-gate scientific claim verification"
+                ></video>
+              </div>
+              <div class="project-body">
+                <div class="project-meta">
+                  <span class="venue-badge">arXiv 2026</span>
+                  <span class="topic-tag">Trustworthy Scientific Agents</span>
+                </div>
+                <h3 class="project-title">
+                  <a href="https://yuxiangwei0808.github.io/CONFIRM/" target="_blank" rel="noopener noreferrer">
+                    CONFIRM: Governing Scientific Reporting for Trustworthy Agentic Neuroimaging
+                  </a>
+                </h3>
+                <p class="project-authors">
+                  <span class="author-highlight">Yuxiang Wei</span>, Lijing Zhu, Qizhen Lan, Yanteng Zhang, Vince D. Calhoun.
+                </p>
+                <p class="project-tldr">
+                  Governs autonomous research agents on <strong>NeuroClaimBench</strong> (489 executable claims) by separating execution from claim reporting via frozen analysis plans and five deterministic verification gates, cutting false support on confounded controls from 23&ndash;38% to 0%.
+                </p>
+                <div class="project-links">
+                  <a class="chip-link primary" href="https://yuxiangwei0808.github.io/CONFIRM/" target="_blank" rel="noopener noreferrer">Project Page</a>
+                  <a class="chip-link" href="https://arxiv.org/abs/2611.01449" target="_blank" rel="noopener noreferrer">Paper</a>
+                  <a class="chip-link" href="https://github.com/yuxiangwei0808/CONFIRM" target="_blank" rel="noopener noreferrer">Code</a>
+                  <a class="chip-link" href="https://huggingface.co/datasets/stanjsx/NeuroClaimBench" target="_blank" rel="noopener noreferrer">Dataset</a>
+                  <button type="button" class="chip-link chip-cite" data-bib-toggle="bib-confirm" aria-expanded="false">BibTeX</button>
+                </div>
+                <div class="bib-drawer" id="bib-confirm" hidden>
+                  <pre><code>@article{wei2026confirm,
+  title   = {CONFIRM: Governing Scientific Reporting for Trustworthy Agentic Neuroimaging},
+  author  = {Wei, Yuxiang and Zhu, Lijing and Lan, Qizhen and Zhang, Yanteng and Calhoun, Vince D.},
+  journal = {arXiv preprint arXiv:2611.01449},
+  year    = {2026}
+}</code></pre>
+                  <button type="button" class="bib-copy" data-copy-target="bib-confirm">Copy</button>
+                </div>
+              </div>
+            </article>
+
+            <article class="project-card" id="paper-more-brain">
+              <div class="project-media">
+                <video
+                  src="assets/projects/more-brain.mp4?v=3"
+                  poster="assets/projects/more-brain-poster.webp"
+                  autoplay
+                  muted
+                  loop
+                  playsinline
+                  preload="metadata"
+                  aria-label="Conceptual animation for MoRE-Brain visual decoding from fMRI"
+                ></video>
+              </div>
+              <div class="project-body">
+                <div class="project-meta">
+                  <span class="venue-badge">NeurIPS 2025</span>
+                  <span class="topic-tag">Generative Brain Decoding</span>
+                </div>
+                <h3 class="project-title">
+                  <a href="https://proceedings.neurips.cc/paper_files/paper/2025/hash/50ea4dbd1cff6bd3daef939eff10c092-Abstract-Conference.html" target="_blank" rel="noopener noreferrer">
+                    MoRE-Brain: Routed Mixture of Experts for Interpretable and Generalizable Cross-Subject fMRI Visual Decoding
+                  </a>
+                </h3>
+                <p class="project-authors">
+                  <span class="author-highlight">Yuxiang Wei</span>, Yanteng Zhang, Xi Xiao, Tianyang Wang, Xiao Wang, Vince D. Calhoun.
+                </p>
+                <p class="project-tldr">
+                  Routes voxel activity through an interpretable hierarchical Mixture-of-Experts encoder with dynamic time-and-space diffusion conditioning, reconstructing visual stimuli while adapting to new subjects with ~90% fewer trainable parameters.
+                </p>
+                <div class="project-links">
+                  <a class="chip-link primary" href="https://proceedings.neurips.cc/paper_files/paper/2025/hash/50ea4dbd1cff6bd3daef939eff10c092-Abstract-Conference.html" target="_blank" rel="noopener noreferrer">Paper</a>
+                  <a class="chip-link" href="https://github.com/yuxiangwei0808/MoRE-Brain" target="_blank" rel="noopener noreferrer">Code</a>
+                  <button type="button" class="chip-link chip-cite" data-bib-toggle="bib-more-brain" aria-expanded="false">BibTeX</button>
+                </div>
+                <div class="bib-drawer" id="bib-more-brain" hidden>
+                  <pre><code>@inproceedings{wei2025morebrain,
+  title     = {MoRE-Brain: Routed Mixture of Experts for Interpretable and Generalizable Cross-Subject fMRI Visual Decoding},
+  author    = {Wei, Yuxiang and Zhang, Yanteng and Xiao, Xi and Wang, Tianyang and Wang, Xiao and Calhoun, Vince D.},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
+  year      = {2025}
+}</code></pre>
+                  <button type="button" class="bib-copy" data-copy-target="bib-more-brain">Copy</button>
+                </div>
+              </div>
+            </article>
+
+            <article class="project-card" id="paper-unified-mem">
+              <div class="project-media">
+                <video
+                  src="assets/projects/unified-mem.mp4?v=3"
+                  poster="assets/projects/unified-mem-poster.webp"
+                  autoplay
+                  muted
+                  loop
+                  playsinline
+                  preload="metadata"
+                  aria-label="Conceptual animation for UnifiedMem comparing flat and graph memory structures"
+                ></video>
+              </div>
+              <div class="project-body">
+                <div class="project-meta">
+                  <span class="venue-badge">ACL Main 2026</span>
+                  <span class="topic-tag">Long-Term Agent Memory</span>
+                </div>
+                <h3 class="project-title">
+                  <a href="https://aclanthology.org/2026.acl-long.1232/" target="_blank" rel="noopener noreferrer">
+                    Does Memory Need Graphs? A Unified Framework and Empirical Analysis for Long-Term Dialog Memory
+                  </a>
+                </h3>
+                <p class="project-authors">
+                  Sen Hu<sup>&dagger;</sup>, <span class="author-highlight">Yuxiang Wei</span><sup>&dagger;</sup>, Jiaxin Ran<sup>&dagger;</sup>, et al.
+                </p>
+                <p class="project-tldr">
+                  Decomposes LLM agent memory into modular extraction, indexing, and retrieval stages&mdash;revealing when relational graph structures genuinely aid multi-hop reasoning versus strong flat and entity-centric baselines.
+                </p>
+                <div class="project-links">
+                  <a class="chip-link primary" href="https://aclanthology.org/2026.acl-long.1232/" target="_blank" rel="noopener noreferrer">Paper</a>
+                  <a class="chip-link" href="https://github.com/AvatarMemory/UnifiedMem" target="_blank" rel="noopener noreferrer">Code</a>
+                  <button type="button" class="chip-link chip-cite" data-bib-toggle="bib-unified-mem" aria-expanded="false">BibTeX</button>
+                </div>
+                <div class="bib-drawer" id="bib-unified-mem" hidden>
+                  <pre><code>@inproceedings{hu2026unifiedmem,
+  title     = {Does Memory Need Graphs? A Unified Framework and Empirical Analysis for Long-Term Dialog Memory},
+  author    = {Hu, Sen and Wei, Yuxiang and Ran, Jiaxin and others},
+  booktitle = {Proceedings of the Association for Computational Linguistics (ACL)},
+  year      = {2026}
+}</code></pre>
+                  <button type="button" class="bib-copy" data-copy-target="bib-unified-mem">Copy</button>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <div class="selected-footer">
+            <p class="publication-note"><sup>&dagger;</sup> Equal contribution.</p>
+            <button type="button" class="text-button" data-switch-tab="all">View all 21 publications &rarr;</button>
+          </div>
+        </div>
+
+        <!-- Panel 2: Full List (21) with Search + Topic Filters -->
+        <div id="panel-all" class="pub-panel" role="tabpanel" aria-labelledby="tab-all" hidden>
+          <div class="pub-tools">
+            <div class="search-wrap">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="7"/>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+              </svg>
+              <input
+                id="paper-search"
+                type="search"
+                placeholder="Search title, author, topic, or venue..."
+                autocomplete="off"
+                aria-label="Search publications"
+                aria-controls="full-pub-list"
+              >
+            </div>
+            <div class="pub-filters" role="group" aria-label="Filter publications by topic">
+              <button type="button" class="filter-pill" data-filter="all" aria-pressed="true">All (21)</button>
+              <button type="button" class="filter-pill" data-filter="brain" aria-pressed="false">Brain &amp; World Models</button>
+              <button type="button" class="filter-pill" data-filter="agents" aria-pressed="false">LLM Agents &amp; Memory</button>
+              <button type="button" class="filter-pill" data-filter="clinical" aria-pressed="false">Clinical NeuroAI</button>
+              <button type="button" class="filter-pill" data-filter="dl" aria-pressed="false">Deep Learning &amp; Applied AI</button>
+            </div>
+            <p id="paper-count" class="paper-count" role="status" aria-live="polite" aria-atomic="true">Showing 21 of 21 publications</p>
+          </div>
+
+          <div id="full-pub-list" class="full-pub-list">
+            <!-- Brain & World Models -->
+            <article class="pub-row" data-topic="brain" id="full-state-of-mind">
+              <div class="pub-row-top">
+                <span class="venue-badge">arXiv 2026</span>
+                <span class="star-tag" title="Selected publication">&starf; Selected</span>
+                <span class="topic-tag">Brain World Models</span>
+              </div>
+              <h3 class="pub-row-title">
+                <a href="https://arxiv.org/abs/2611.28508" target="_blank" rel="noopener noreferrer">
+                  State of Mind: Learning and Evaluating World Models of Naturalistic Brain Dynamics
+                </a>
+              </h3>
+              <p class="pub-row-authors">
+                <span class="author-highlight">Yuxiang Wei</span><sup>&dagger;</sup>, Zundong Wu<sup>&dagger;</sup>, Weiyu Sun<sup>&dagger;</sup>, Qizhen Lan, Yanteng Zhang, Vince D. Calhoun.
+              </p>
+              <div class="pub-row-links">
+                <a class="mini-chip" href="https://yuxiangwei0808.github.io/State-of-Mind/" target="_blank" rel="noopener noreferrer">Project</a>
+                <a class="mini-chip" href="https://arxiv.org/abs/2611.28508" target="_blank" rel="noopener noreferrer">Paper</a>
+                <a class="mini-chip" href="https://github.com/yuxiangwei0808/State-of-Mind" target="_blank" rel="noopener noreferrer">Code</a>
+                <a class="mini-chip" href="https://huggingface.co/stanjsx/Spectator" target="_blank" rel="noopener noreferrer">HuggingFace</a>
+              </div>
+            </article>
+
+            <article class="pub-row" data-topic="brain" id="paper-openbrain">
+              <div class="pub-row-top">
+                <span class="venue-badge">NeurIPS 2026 (D&amp;B)</span>
+                <span class="topic-tag">Brain Foundation Models</span>
+              </div>
+              <h3 class="pub-row-title">
+                <a href="https://arxiv.org/abs/2611.05348" target="_blank" rel="noopener noreferrer">
+                  OpenBrain: An Auditable Generated-Label Release for Whole-Brain MRI Parcellation
+                </a>
+              </h3>
+              <p class="pub-row-authors">
+                Qizhen Lan, Yu-Chun Hsu, <span class="author-highlight">Yuxiang Wei</span>, Lijing Zhu, Zenan Sun, Liang He, Lishan Yu, Xiaoqian Jiang.
+              </p>
+              <div class="pub-row-links">
+                <a class="mini-chip" href="https://arxiv.org/abs/2611.05348" target="_blank" rel="noopener noreferrer">Paper</a>
+              </div>
+            </article>
+
+            <article class="pub-row" data-topic="brain" id="paper-flatmaps">
+              <div class="pub-row-top">
+                <span class="venue-badge">ICML 2026</span>
+                <span class="topic-tag">fMRI Scaling</span>
+              </div>
+              <h3 class="pub-row-title">
+                <a href="https://arxiv.org/abs/2510.13768" target="_blank" rel="noopener noreferrer">
+                  Scaling Vision Transformers for Functional MRI with Flat Maps
+                </a>
+              </h3>
+              <p class="pub-row-authors">
+                Connor Lane, Mihir Tripathy, <span class="author-highlight">Yuxiang Wei</span>, Paul S. Scotti, et al.
+              </p>
+              <div class="pub-row-links">
+                <a class="mini-chip" href="https://arxiv.org/abs/2510.13768" target="_blank" rel="noopener noreferrer">Paper</a>
+              </div>
+            </article>
+
+            <article class="pub-row" data-topic="brain" id="full-fmri-lm">
+              <div class="pub-row-top">
+                <span class="venue-badge">CVPR 2026</span>
+                <span class="star-tag" title="Selected publication">&starf; Selected</span>
+                <span class="topic-tag">Multimodal Foundation Models</span>
+              </div>
+              <h3 class="pub-row-title">
+                <a href="https://openaccess.thecvf.com/content/CVPR2026/html/Wei_fMRI-LM_Towards_a_Universal_Foundation_Model_for_Language-Aligned_fMRI_Understanding_CVPR_2026_paper.html" target="_blank" rel="noopener noreferrer">
+                  fMRI-LM: Towards a Universal Foundation Model for Language-Aligned fMRI Understanding
+                </a>
+              </h3>
+              <p class="pub-row-authors">
+                <span class="author-highlight">Yuxiang Wei</span>, Yanteng Zhang, Xi Xiao, Chengxuan Qian, Tianyang Wang, Vince D. Calhoun.
+              </p>
+              <div class="pub-row-links">
+                <a class="mini-chip" href="https://openaccess.thecvf.com/content/CVPR2026/html/Wei_fMRI-LM_Towards_a_Universal_Foundation_Model_for_Language-Aligned_fMRI_Understanding_CVPR_2026_paper.html" target="_blank" rel="noopener noreferrer">Paper</a>
+                <a class="mini-chip" href="https://github.com/yuxiangwei0808/fMRI-LM" target="_blank" rel="noopener noreferrer">Code</a>
+              </div>
+            </article>
+
+            <article class="pub-row" data-topic="brain" id="full-more-brain">
+              <div class="pub-row-top">
+                <span class="venue-badge">NeurIPS 2025</span>
+                <span class="star-tag" title="Selected publication">&starf; Selected</span>
+                <span class="topic-tag">Generative Brain Decoding</span>
+              </div>
+              <h3 class="pub-row-title">
+                <a href="https://proceedings.neurips.cc/paper_files/paper/2025/hash/50ea4dbd1cff6bd3daef939eff10c092-Abstract-Conference.html" target="_blank" rel="noopener noreferrer">
+                  MoRE-Brain: Routed Mixture of Experts for Interpretable and Generalizable Cross-Subject fMRI Visual Decoding
+                </a>
+              </h3>
+              <p class="pub-row-authors">
+                <span class="author-highlight">Yuxiang Wei</span>, Yanteng Zhang, Xi Xiao, Tianyang Wang, Xiao Wang, Vince D. Calhoun.
+              </p>
+              <div class="pub-row-links">
+                <a class="mini-chip" href="https://proceedings.neurips.cc/paper_files/paper/2025/hash/50ea4dbd1cff6bd3daef939eff10c092-Abstract-Conference.html" target="_blank" rel="noopener noreferrer">Paper</a>
+                <a class="mini-chip" href="https://github.com/yuxiangwei0808/MoRE-Brain" target="_blank" rel="noopener noreferrer">Code</a>
+              </div>
+            </article>
+
+            <article class="pub-row" data-topic="brain" id="paper-recomb">
+              <div class="pub-row-top">
+                <span class="venue-badge">RECOMB 2025</span>
+                <span class="topic-tag">Brain Dynamics</span>
+              </div>
+              <h3 class="pub-row-title">
+                <a href="https://doi.org/10.1007/978-3-031-90252-9_6" target="_blank" rel="noopener noreferrer">
+                  Hierarchical Spatio-Temporal State-Space Modeling for fMRI Analysis
+                </a>
+              </h3>
+              <p class="pub-row-authors">
+                <span class="author-highlight">Yuxiang Wei</span>, Anees Abrol, Vince D. Calhoun.
+              </p>
+              <div class="pub-row-links">
+                <a class="mini-chip" href="https://doi.org/10.1007/978-3-031-90252-9_6" target="_blank" rel="noopener noreferrer">Paper</a>
+              </div>
+            </article>
+
+            <!-- LLM Agents & Memory -->
+            <article class="pub-row" data-topic="agents" id="full-confirm">
+              <div class="pub-row-top">
+                <span class="venue-badge">arXiv 2026</span>
+                <span class="star-tag" title="Selected publication">&starf; Selected</span>
+                <span class="topic-tag">Trustworthy Scientific Agents</span>
+              </div>
+              <h3 class="pub-row-title">
+                <a href="https://arxiv.org/abs/2611.01449" target="_blank" rel="noopener noreferrer">
+                  CONFIRM: Governing Scientific Reporting for Trustworthy Agentic Neuroimaging
+                </a>
+              </h3>
+              <p class="pub-row-authors">
+                <span class="author-highlight">Yuxiang Wei</span>, Lijing Zhu, Qizhen Lan, Yanteng Zhang, Vince D. Calhoun.
+              </p>
+              <div class="pub-row-links">
+                <a class="mini-chip" href="https://yuxiangwei0808.github.io/CONFIRM/" target="_blank" rel="noopener noreferrer">Project</a>
+                <a class="mini-chip" href="https://arxiv.org/abs/2611.01449" target="_blank" rel="noopener noreferrer">Paper</a>
+                <a class="mini-chip" href="https://github.com/yuxiangwei0808/CONFIRM" target="_blank" rel="noopener noreferrer">Code</a>
+                <a class="mini-chip" href="https://huggingface.co/datasets/stanjsx/NeuroClaimBench" target="_blank" rel="noopener noreferrer">Dataset</a>
+              </div>
+            </article>
+
+            <article class="pub-row" data-topic="agents" id="full-unified-mem">
+              <div class="pub-row-top">
+                <span class="venue-badge">ACL Main 2026</span>
+                <span class="star-tag" title="Selected publication">&starf; Selected</span>
+                <span class="topic-tag">Long-Term Agent Memory</span>
+              </div>
+              <h3 class="pub-row-title">
+                <a href="https://aclanthology.org/2026.acl-long.1232/" target="_blank" rel="noopener noreferrer">
+                  Does Memory Need Graphs? A Unified Framework and Empirical Analysis for Long-Term Dialog Memory
+                </a>
+              </h3>
+              <p class="pub-row-authors">
+                Sen Hu<sup>&dagger;</sup>, <span class="author-highlight">Yuxiang Wei</span><sup>&dagger;</sup>, Jiaxin Ran<sup>&dagger;</sup>, et al.
+              </p>
+              <div class="pub-row-links">
+                <a class="mini-chip" href="https://aclanthology.org/2026.acl-long.1232/" target="_blank" rel="noopener noreferrer">Paper</a>
+                <a class="mini-chip" href="https://github.com/AvatarMemory/UnifiedMem" target="_blank" rel="noopener noreferrer">Code</a>
+              </div>
+            </article>
+
+            <article class="pub-row" data-topic="agents" id="paper-clonemem">
+              <div class="pub-row-top">
+                <span class="venue-badge">ACL Main 2026</span>
+                <span class="topic-tag">Long-Term Agent Memory</span>
+              </div>
+              <h3 class="pub-row-title">
+                <a href="https://aclanthology.org/2026.acl-long.1549/" target="_blank" rel="noopener noreferrer">
+                  CloneMem: Benchmarking Long-Term Memory for AI Clones
+                </a>
+              </h3>
+              <p class="pub-row-authors">
+                Sen Hu<sup>&dagger;</sup>, Zhiyu Zhang<sup>&dagger;</sup>, <span class="author-highlight">Yuxiang Wei</span><sup>&dagger;</sup>, Xueran Han, et al.
+              </p>
+              <div class="pub-row-links">
+                <a class="mini-chip" href="https://aclanthology.org/2026.acl-long.1549/" target="_blank" rel="noopener noreferrer">Paper</a>
+              </div>
+            </article>
+
+            <!-- Clinical NeuroAI -->
+            <article class="pub-row" data-topic="clinical">
+              <div class="pub-row-top">
+                <span class="venue-badge">WACV 2026</span>
+                <span class="topic-tag">Clinical Neuroimaging</span>
+              </div>
+              <h3 class="pub-row-title">
+                <a href="https://openaccess.thecvf.com/content/WACV2026/html/Wei_4D_Multimodal_Co-attention_Fusion_Network_with_Latent_Contrastive_Alignment_for_WACV_2026_paper.html" target="_blank" rel="noopener noreferrer">
+                  4D Multimodal Co-attention Fusion Network with Latent Contrastive Alignment for Alzheimer's Diagnosis
+                </a>
+              </h3>
+              <p class="pub-row-authors">
+                <span class="author-highlight">Yuxiang Wei</span>, Yanteng Zhang, Xi Xiao, Tianyang Wang, Xiao Wang, Vince D. Calhoun.
+              </p>
+              <div class="pub-row-links">
+                <a class="mini-chip" href="https://openaccess.thecvf.com/content/WACV2026/html/Wei_4D_Multimodal_Co-attention_Fusion_Network_with_Latent_Contrastive_Alignment_for_WACV_2026_paper.html" target="_blank" rel="noopener noreferrer">Paper</a>
+              </div>
+            </article>
+
+            <article class="pub-row" data-topic="clinical">
+              <div class="pub-row-top">
+                <span class="venue-badge">ICASSP 2026 (Oral)</span>
+                <span class="topic-tag">Clinical Neuroimaging</span>
+              </div>
+              <h3 class="pub-row-title">
+                <a href="https://doi.org/10.1109/ICASSP55912.2026.11462765" target="_blank" rel="noopener noreferrer">
+                  Spatiotemporal State Space Modeling of Dynamic Brain Connectivity in Cognitively Normal Individuals at Risk for Alzheimer's Disease
+                </a>
+              </h3>
+              <p class="pub-row-authors">
+                <span class="author-highlight">Yuxiang Wei</span>, Anees Abrol, Deqiang Qiu, James Lah, Allan I. Levey, Vince D. Calhoun.
+              </p>
+              <div class="pub-row-links">
+                <a class="mini-chip" href="https://doi.org/10.1109/ICASSP55912.2026.11462765" target="_blank" rel="noopener noreferrer">Paper</a>
+              </div>
+            </article>
+
+            <article class="pub-row" data-topic="clinical">
+              <div class="pub-row-top">
+                <span class="venue-badge">IEEE TBME 2026</span>
+                <span class="topic-tag">Clinical Neuroimaging</span>
+              </div>
+              <h3 class="pub-row-title">
+                <a href="https://doi.org/10.1109/TBME.2025.3597261" target="_blank" rel="noopener noreferrer">
+                  From Symptomatic to Pre-Symptomatic: Adaptive Knowledge Distillation for Early Alzheimer's Detection Using Functional MRI
+                </a>
+              </h3>
+              <p class="pub-row-authors">
+                <span class="author-highlight">Yuxiang Wei</span>, Anees Abrol, James Lah, Allan I. Levey, Vince D. Calhoun.
+              </p>
+              <div class="pub-row-links">
+                <a class="mini-chip" href="https://doi.org/10.1109/TBME.2025.3597261" target="_blank" rel="noopener noreferrer">Paper</a>
+              </div>
+            </article>
+
+            <article class="pub-row" data-topic="clinical">
+              <div class="pub-row-top">
+                <span class="venue-badge">ICPR 2026</span>
+                <span class="topic-tag">Clinical Neuroimaging</span>
+              </div>
+              <h3 class="pub-row-title">
+                <a href="https://doi.org/10.1007/978-3-032-31654-7_5" target="_blank" rel="noopener noreferrer">
+                  Learning Cognitive-Aware Representations for Imaging-Based Diagnosis of Alzheimer's Disease
+                </a>
+              </h3>
+              <p class="pub-row-authors">
+                Huan Yu, Yanteng Zhang, <span class="author-highlight">Yuxiang Wei</span>, Yibing Fu, Siyuan Mei, Qiang Liu, Vince D. Calhoun.
+              </p>
+              <div class="pub-row-links">
+                <a class="mini-chip" href="https://doi.org/10.1007/978-3-032-31654-7_5" target="_blank" rel="noopener noreferrer">Paper</a>
+              </div>
+            </article>
+
+            <article class="pub-row" data-topic="clinical">
+              <div class="pub-row-top">
+                <span class="venue-badge">MICCAI Workshop 2023</span>
+                <span class="topic-tag">Clinical Neuroimaging</span>
+              </div>
+              <h3 class="pub-row-title">
+                <a href="https://doi.org/10.1007/978-3-031-47292-3_15" target="_blank" rel="noopener noreferrer">
+                  A Deep Network for Explainable Prediction of Non-imaging Phenotypes Using Anatomical Multi-view Data
+                </a>
+              </h3>
+              <p class="pub-row-authors">
+                <span class="author-highlight">Yuxiang Wei</span>, Yuqian Chen, Tengfei Xue, Leo Zekelman, Nikos Makris, Yogesh Rathi, Weidong Cai, Fan Zhang, Lauren J. O'Donnell.
+              </p>
+              <div class="pub-row-links">
+                <a class="mini-chip" href="https://doi.org/10.1007/978-3-031-47292-3_15" target="_blank" rel="noopener noreferrer">Paper</a>
+              </div>
+            </article>
+
+            <!-- General Deep Learning & Applied AI -->
+            <article class="pub-row" data-topic="dl">
+              <div class="pub-row-top">
+                <span class="venue-badge">ECCV 2026</span>
+                <span class="topic-tag">Multimodal LLMs</span>
+              </div>
+              <h3 class="pub-row-title">
+                <a href="https://doi.org/10.1007/978-3-032-37232-1_16" target="_blank" rel="noopener noreferrer">
+                  Staying VIGILant: Mitigating Visual Laziness via Counterfactual Visual Alignment in MLLMs
+                </a>
+              </h3>
+              <p class="pub-row-authors">
+                Xi Xiao<sup>&dagger;</sup>, Chen Liu<sup>&dagger;</sup>, Chih-Ting Liao, Yunbei Zhang, Qizhen Lan, <span class="author-highlight">Yuxiang Wei</span>, Lin Zhao, Janet Wang, Jianyang Gu, Muchao Ye, Tianyang Wang, Hao Xu.
+              </p>
+              <div class="pub-row-links">
+                <a class="mini-chip" href="https://doi.org/10.1007/978-3-032-37232-1_16" target="_blank" rel="noopener noreferrer">Paper</a>
+              </div>
+            </article>
+
+            <article class="pub-row" data-topic="dl">
+              <div class="pub-row-top">
+                <span class="venue-badge">WACV 2026</span>
+                <span class="topic-tag">Vision-Language Benchmarks</span>
+              </div>
+              <h3 class="pub-row-title">
+                <a href="https://openaccess.thecvf.com/content/WACV2026/html/Xiao_RoadBench_A_Vision-Language_Foundation_Model_and_Benchmark_for_Road_Damage_WACV_2026_paper.html" target="_blank" rel="noopener noreferrer">
+                  RoadBench: A Vision-Language Foundation Model and Benchmark for Road Damage Understanding
+                </a>
+              </h3>
+              <p class="pub-row-authors">
+                Xi Xiao<sup>&dagger;</sup>, Yunbei Zhang<sup>&dagger;</sup>, Janet Wang, Lin Zhao, <span class="author-highlight">Yuxiang Wei</span>, et al.
+              </p>
+              <div class="pub-row-links">
+                <a class="mini-chip" href="https://openaccess.thecvf.com/content/WACV2026/html/Xiao_RoadBench_A_Vision-Language_Foundation_Model_and_Benchmark_for_Road_Damage_WACV_2026_paper.html" target="_blank" rel="noopener noreferrer">Paper</a>
+              </div>
+            </article>
+
+            <article class="pub-row" data-topic="dl">
+              <div class="pub-row-top">
+                <span class="venue-badge">ACM MM 2025</span>
+                <span class="topic-tag">Prompt Tuning</span>
+              </div>
+              <h3 class="pub-row-title">
+                <a href="https://doi.org/10.1145/3746027.3754858" target="_blank" rel="noopener noreferrer">
+                  Visual Instance-aware Prompt Tuning
+                </a>
+              </h3>
+              <p class="pub-row-authors">
+                Xi Xiao<sup>&dagger;</sup>, Yunbei Zhang<sup>&dagger;</sup>, Xingjian Li, Tianyang Wang, Xiao Wang, <span class="author-highlight">Yuxiang Wei</span>, Jihun Hamm, Min Xu.
+              </p>
+              <div class="pub-row-links">
+                <a class="mini-chip" href="https://doi.org/10.1145/3746027.3754858" target="_blank" rel="noopener noreferrer">Paper</a>
+              </div>
+            </article>
+
+            <article class="pub-row" data-topic="dl">
+              <div class="pub-row-top">
+                <span class="venue-badge">Neurocomputing (Accepted)</span>
+                <span class="topic-tag">Causal Uplift Modeling</span>
+              </div>
+              <h3 class="pub-row-title">
+                <a href="https://arxiv.org/abs/2408.12803" target="_blank" rel="noopener noreferrer">
+                  Multi-Treatment Multi-Task Uplift Modeling for Enhancing User Growth
+                </a>
+              </h3>
+              <p class="pub-row-authors">
+                <span class="author-highlight">Yuxiang Wei</span>, Zhaoxin Qiu, Yingjie Li, Yuke Sun, Xiaoling Li.
+              </p>
+              <div class="pub-row-links">
+                <a class="mini-chip" href="https://arxiv.org/abs/2408.12803" target="_blank" rel="noopener noreferrer">Paper</a>
+              </div>
+            </article>
+
+            <article class="pub-row" data-topic="dl">
+              <div class="pub-row-top">
+                <span class="venue-badge">EAAI 2023</span>
+                <span class="topic-tag">Industrial Vision</span>
+              </div>
+              <h3 class="pub-row-title">
+                <a href="https://doi.org/10.1016/j.engappai.2023.105975" target="_blank" rel="noopener noreferrer">
+                  Wavelet Integrated Attention Network with Multi-Resolution Frequency Learning for Mixed-Type Wafer Defect Recognition
+                </a>
+              </h3>
+              <p class="pub-row-authors">
+                <span class="author-highlight">Yuxiang Wei</span>, Huan Wang.
+              </p>
+              <div class="pub-row-links">
+                <a class="mini-chip" href="https://doi.org/10.1016/j.engappai.2023.105975" target="_blank" rel="noopener noreferrer">Paper</a>
+              </div>
+            </article>
+
+            <article class="pub-row" data-topic="dl">
+              <div class="pub-row-top">
+                <span class="venue-badge">IEEE TSM 2022</span>
+                <span class="topic-tag">Industrial Vision</span>
+              </div>
+              <h3 class="pub-row-title">
+                <a href="https://doi.org/10.1109/TSM.2022.3156583" target="_blank" rel="noopener noreferrer">
+                  Mixed-Type Wafer Defect Recognition with Multi-Scale Information Fusion Transformer
+                </a>
+              </h3>
+              <p class="pub-row-authors">
+                <span class="author-highlight">Yuxiang Wei</span>, Huan Wang.
+              </p>
+              <div class="pub-row-links">
+                <a class="mini-chip" href="https://doi.org/10.1109/TSM.2022.3156583" target="_blank" rel="noopener noreferrer">Paper</a>
+              </div>
+            </article>
+
+            <article class="pub-row" data-topic="dl">
+              <div class="pub-row-top">
+                <span class="venue-badge">IEEE TIM 2022</span>
+                <span class="topic-tag">Industrial Vision</span>
+              </div>
+              <h3 class="pub-row-title">
+                <a href="https://doi.org/10.1109/TIM.2022.3178498" target="_blank" rel="noopener noreferrer">
+                  Mixed-type Wafer Defect Pattern Recognition Framework based on Multi-faceted Dynamic Convolution
+                </a>
+              </h3>
+              <p class="pub-row-authors">
+                <span class="author-highlight">Yuxiang Wei</span>, Huan Wang.
+              </p>
+              <div class="pub-row-links">
+                <a class="mini-chip" href="https://doi.org/10.1109/TIM.2022.3178498" target="_blank" rel="noopener noreferrer">Paper</a>
+              </div>
+            </article>
+          </div>
+
+          <div id="no-papers" class="no-papers" hidden>
+            <p>No publications match your current filter.</p>
+            <button type="button" class="action-pill" id="reset-papers">Clear search &amp; filters</button>
+          </div>
+
+          <p class="publication-note"><sup>&dagger;</sup> Equal contribution.</p>
         </div>
       </section>
 
-      <section id="education" class="section band">
-        <div class="section-inner cv-grid">
+      <!-- Experience -->
+      <section id="experience" class="section" aria-labelledby="experience-title">
+        <div class="section-heading">
           <div>
-            <p class="eyebrow">Education</p>
-            <h2>Training</h2>
+            <p class="eyebrow">Experience</p>
+            <h2 id="experience-title">Research &amp; Industry</h2>
           </div>
-          <div class="education-list">
-            <article>
-              <h3>PhD, Electrical and Computer Engineering</h3>
-              <p>Georgia Institute of Technology | Expected May 2028</p>
-            </article>
-            <article>
-              <h3>MS, Electrical and Computer Engineering</h3>
-              <p>Georgia Institute of Technology | May 2025</p>
-            </article>
-            <article>
-              <h3>BS, Electronic Information Engineering</h3>
-              <p>University of Electronic Science and Technology of China | June 2023</p>
-            </article>
+        </div>
+
+        <div class="experience-list">
+          <article class="exp-item">
+            <div class="org-badge org-gt" aria-hidden="true">GT</div>
+            <div class="exp-body">
+              <div class="exp-head">
+                <h3>TReNDS Center, Georgia Tech</h3>
+                <span class="exp-date">Aug 2023 &ndash; Present</span>
+              </div>
+              <p class="exp-role">
+                Graduate Research Assistant <span class="exp-loc">&middot; Atlanta, GA</span>
+                <span class="exp-host">&middot; Advised by <a href="https://research.gatech.edu/people/vince-calhoun" target="_blank" rel="noopener noreferrer">Vince D. Calhoun</a></span>
+              </p>
+              <p class="exp-summary">
+                Leading research on brain world models (<em>Spectator</em>), language-aligned fMRI foundation models (<em>fMRI-LM</em>), visual decoding (<em>MoRE-Brain</em>), and clinical brain dynamics.
+              </p>
+              <ul class="exp-tags" aria-label="Core areas">
+                <li>World Models</li>
+                <li>fMRI Foundation Models</li>
+                <li>RLVR Post-Training</li>
+                <li>Visual Decoding</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="exp-item">
+            <div class="org-badge org-handshake" aria-hidden="true">HA</div>
+            <div class="exp-body">
+              <div class="exp-head">
+                <h3>Handshake AI</h3>
+                <span class="exp-date">Summer 2026</span>
+              </div>
+              <p class="exp-role">
+                Research Intern <span class="exp-loc">&middot; San Francisco, CA</span>
+                <span class="exp-host">&middot; Hosted by <a href="https://www.linkedin.com/in/cgnorthcutt/" target="_blank" rel="noopener noreferrer">Curtis Northcutt</a></span>
+              </p>
+              <p class="exp-summary">
+                Led interactive coding-agent benchmark research with grounded user simulation across 3 benchmarks, 5 harnesses, and 11.5K runs, alongside GSPO/rubric post-training for multi-step tool-using agents.
+              </p>
+              <ul class="exp-tags" aria-label="Core areas">
+                <li>Coding Agents</li>
+                <li>User Simulation</li>
+                <li>RL Post-Training (GSPO)</li>
+                <li>Prompt Robustness</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="exp-item">
+            <div class="org-badge org-qa" aria-hidden="true">QA</div>
+            <div class="exp-body">
+              <div class="exp-head">
+                <h3>Quanta Alpha</h3>
+                <span class="exp-date">Dec 2025 &ndash; Present</span>
+              </div>
+              <p class="exp-role">
+                Research Collaborator <span class="exp-loc">&middot; Remote</span>
+              </p>
+              <p class="exp-summary">
+                Co-designed modular long-term dialog memory (<em>UnifiedMem</em>) and longitudinal AI-clone evaluation (<em>CloneMem</em>), both accepted to ACL 2026 Main.
+              </p>
+              <ul class="exp-tags" aria-label="Core areas">
+                <li>Long-Horizon Memory</li>
+                <li>Graph vs. Flat Retrieval</li>
+                <li>Temporal Coherence</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="exp-item">
+            <div class="org-badge org-amazon" aria-hidden="true">AMZ</div>
+            <div class="exp-body">
+              <div class="exp-head">
+                <h3>Amazon</h3>
+                <span class="exp-date">May 2025 &ndash; Aug 2025</span>
+              </div>
+              <p class="exp-role">
+                Applied Scientist Intern <span class="exp-loc">&middot; Austin, TX</span>
+                <span class="exp-host">&middot; Hosted by <a href="https://www.linkedin.com/in/wei-richard-sun-3b547124/" target="_blank" rel="noopener noreferrer">Richard Sun</a></span>
+              </p>
+              <p class="exp-summary">
+                Built a graph-aware Transformer and spatiotemporal diffusion framework for probabilistic forecasting across a 42K+ node network, reducing WAPE by &gt;30% over production baselines.
+              </p>
+              <ul class="exp-tags" aria-label="Core areas">
+                <li>Graph Transformers</li>
+                <li>Spatiotemporal Diffusion</li>
+                <li>Time-Series Forecasting</li>
+                <li>Counterfactual OOD</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="exp-item">
+            <div class="org-badge org-tencent" aria-hidden="true">TX</div>
+            <div class="exp-body">
+              <div class="exp-head">
+                <h3>Tencent</h3>
+                <span class="exp-date">May 2024 &ndash; Aug 2024</span>
+              </div>
+              <p class="exp-role">
+                Applied Scientist Intern <span class="exp-loc">&middot; Shenzhen, China</span>
+                <span class="exp-host">&middot; Hosted by Serlin Li</span>
+              </p>
+              <p class="exp-summary">
+                Designed multi-treatment, multi-task causal uplift models under biased observational logging, contributing to a &gt;20% increase in monthly active users.
+              </p>
+              <ul class="exp-tags" aria-label="Core areas">
+                <li>Causal Inference</li>
+                <li>Multi-Treatment Uplift</li>
+                <li>Debiased Estimation</li>
+              </ul>
+            </div>
+          </article>
+
+          <details class="disclosure exp-earlier">
+            <summary>Earlier research &amp; engineering roles <span>3 more</span></summary>
+            <div class="experience-list">
+              <article class="exp-item">
+                <div class="org-badge org-hms" aria-hidden="true">HMS</div>
+                <div class="exp-body">
+                  <div class="exp-head">
+                    <h3>Golby Lab, Harvard Medical School</h3>
+                    <span class="exp-date">2022 &ndash; 2023</span>
+                  </div>
+                  <p class="exp-role">
+                    Undergraduate Research Assistant <span class="exp-loc">&middot; Boston, MA (Remote)</span>
+                    <span class="exp-host">&middot; Hosted by <a href="https://hst.mit.edu/faculty-research/faculty/odonnell-lauren" target="_blank" rel="noopener noreferrer">Lauren O'Donnell</a></span>
+                  </p>
+                  <p class="exp-summary">
+                    Developed explainable multi-view learning models over white-matter and gray-matter diffusion MRI features to predict non-imaging phenotypes.
+                  </p>
+                  <ul class="exp-tags" aria-label="Core areas">
+                    <li>Diffusion MRI</li>
+                    <li>Multi-View Learning</li>
+                    <li>Explainable NeuroAI</li>
+                  </ul>
+                </div>
+              </article>
+
+              <article class="exp-item">
+                <div class="org-badge org-hpc" aria-hidden="true">HPC</div>
+                <div class="exp-body">
+                  <div class="exp-head">
+                    <h3>HPC-AI Tech</h3>
+                    <span class="exp-date">Spring 2022</span>
+                  </div>
+                  <p class="exp-role">
+                    Machine Learning Intern
+                    <span class="exp-host">&middot; Hosted by <a href="https://www.comp.nus.edu.sg/~youy/" target="_blank" rel="noopener noreferrer">Yang You</a></span>
+                  </p>
+                  <p class="exp-summary">
+                    Contributed Ray-based elastic training components and Docker/Kubernetes deployment workflows to open-source ColossalAI.
+                  </p>
+                  <ul class="exp-tags" aria-label="Core areas">
+                    <li>ColossalAI</li>
+                    <li>Distributed Training</li>
+                    <li>Ray &amp; Kubernetes</li>
+                  </ul>
+                </div>
+              </article>
+
+              <article class="exp-item">
+                <div class="org-badge org-thu" aria-hidden="true">THU</div>
+                <div class="exp-body">
+                  <div class="exp-head">
+                    <h3>Tsinghua University</h3>
+                    <span class="exp-date">2020 &ndash; 2022</span>
+                  </div>
+                  <p class="exp-role">
+                    Undergraduate Research Assistant <span class="exp-loc">&middot; Beijing, China</span>
+                    <span class="exp-host">&middot; Hosted by <a href="https://scholar.google.com/citations?user=Um0g-XMAAAAJ&hl=zh-CN" target="_blank" rel="noopener noreferrer">Huan Wang</a></span>
+                  </p>
+                  <p class="exp-summary">
+                    Built wavelet-attention, dynamic convolution, and multi-scale Transformer architectures for semiconductor wafer defect recognition (3 first-author journal papers).
+                  </p>
+                  <ul class="exp-tags" aria-label="Core areas">
+                    <li>Computer Vision</li>
+                    <li>Wavelet Attention</li>
+                    <li>Transformers</li>
+                  </ul>
+                </div>
+              </article>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <!-- Education & Recognition -->
+      <section id="background" class="section" aria-labelledby="background-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Background</p>
+            <h2 id="background-title">Education &amp; Recognition</h2>
+          </div>
+        </div>
+
+        <div class="background-grid">
+          <div>
+            <h3 class="subhead">Education</h3>
+            <ul class="bg-timeline">
+              <li>
+                <strong>Georgia Institute of Technology</strong>
+                <span>Ph.D. in Electrical &amp; Computer Engineering &middot; Expected May 2028</span>
+                <span>M.S. in Electrical &amp; Computer Engineering &middot; May 2025</span>
+              </li>
+              <li>
+                <strong>University of Electronic Science and Technology of China (UESTC)</strong>
+                <span>B.S. in Electronic Information Engineering &middot; June 2023</span>
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 class="subhead">Awards &amp; Grants</h3>
+            <ul class="bg-timeline">
+              <li>
+                <strong>CVPR Travel Award</strong>
+                <span>IEEE/CVF CVPR &middot; 2026</span>
+              </li>
+              <li>
+                <strong>Georgia Tech SGA Conference Fund</strong>
+                <span>Georgia Institute of Technology &middot; 2025, 2026</span>
+              </li>
+              <li>
+                <strong>RECOMB Student Travel Grant</strong>
+                <span>RECOMB &middot; 2025</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Service & Contributions -->
+      <section id="service" class="section" aria-labelledby="service-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Community</p>
+            <h2 id="service-title">Service &amp; Contributions</h2>
+          </div>
+        </div>
+
+        <div class="service-grid">
+          <div class="service-row">
+            <span class="service-label">Conference Reviewer</span>
+            <p>NeurIPS &middot; CVPR &middot; ECCV &middot; ICASSP &middot; WACV &middot; MICCAI</p>
+          </div>
+          <div class="service-row">
+            <span class="service-label">Journal Reviewer</span>
+            <p>
+              <abbr title="IEEE Transactions on Medical Imaging">TMI</abbr> &middot;
+              <abbr title="IEEE Transactions on Neural Networks and Learning Systems">TNNLS</abbr> &middot;
+              <abbr title="Engineering Applications of Artificial Intelligence">EAAI</abbr>
+            </p>
+          </div>
+          <div class="service-row">
+            <span class="service-label">Open Benchmarks</span>
+            <p>
+              Contributed the
+              <a href="https://github.com/harbor-framework/terminal-bench-science/tree/main/tasks/life-sciences/neuroscience/mri-harmonization" target="_blank" rel="noopener noreferrer"><code>mri-harmonization</code></a>
+              neuroscience task to <strong>Terminal-Bench-Science</strong>.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contact Panel -->
+      <section id="contact" class="section contact-section" aria-labelledby="contact-title">
+        <div class="contact-panel">
+          <div>
+            <p class="eyebrow">Get in Touch</p>
+            <h2 id="contact-title">Let&rsquo;s talk research.</h2>
+            <p class="contact-copy">
+              Always happy to discuss brain world models, multimodal NeuroAI, long-horizon LLM agents, or potential research collaborations.
+            </p>
+          </div>
+          <div class="contact-actions">
+            <a class="contact-email" href="mailto:weiyuxiang@gatech.edu">weiyuxiang@gatech.edu <span aria-hidden="true">&nearr;</span></a>
+            <button type="button" class="copy-email-btn" id="copy-email" data-email="weiyuxiang@gatech.edu">Copy email</button>
+            <span class="contact-divider" aria-hidden="true">&middot;</span>
+            <a href="YuxiangWei.pdf" target="_blank" rel="noopener noreferrer">CV (PDF)</a>
+            <a href="https://scholar.google.com/citations?user=iGde1EAAAAAJ" target="_blank" rel="noopener noreferrer">Google Scholar</a>
+            <a href="https://github.com/yuxiangwei0808" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a href="https://www.linkedin.com/in/yuxiang-wei-867596236" target="_blank" rel="noopener noreferrer">LinkedIn</a>
           </div>
         </div>
       </section>
     </main>
 
     <footer class="site-footer">
-      <p>(c) 2026 Yuxiang Wei</p>
-      <div>
-        <a href="mailto:weiyuxiang@gatech.edu">Email</a>
-        <a href="https://scholar.google.com/citations?user=iGde1EAAAAAJ">Scholar</a>
-        <a href="https://www.linkedin.com/in/yuxiang-wei-867596236">LinkedIn</a>
-      </div>
+      <p>&copy; 2026 Yuxiang Wei <span aria-hidden="true">&middot;</span> Georgia Institute of Technology</p>
+      <a class="back-top" href="#top">Back to top &uarr;</a>
     </footer>
 
     <script>
       (() => {
+        "use strict";
+
+        // 1. Theme toggle (persisted + system sync)
+        const root = document.documentElement;
+        const themeKey = "yw-theme";
+        const themeBtn = document.getElementById("theme-toggle");
+        const darkMedia = window.matchMedia("(prefers-color-scheme: dark)");
+        let themePref = null;
+        try {
+          const saved = localStorage.getItem(themeKey);
+          if (saved === "light" || saved === "dark") themePref = saved;
+        } catch (_) {}
+
+        function syncTheme() {
+          const mode = themePref || (darkMedia.matches ? "dark" : "light");
+          root.dataset.theme = mode;
+          if (themeBtn) {
+            const isDark = mode === "dark";
+            themeBtn.setAttribute("aria-pressed", String(isDark));
+            themeBtn.title = isDark ? "Switch to light mode" : "Switch to dark mode";
+            themeBtn.setAttribute("aria-label", isDark ? "Switch to light mode" : "Switch to dark mode");
+          }
+        }
+        syncTheme();
+        if (themeBtn) {
+          themeBtn.addEventListener("click", () => {
+            themePref = root.dataset.theme === "dark" ? "light" : "dark";
+            try { localStorage.setItem(themeKey, themePref); } catch (_) {}
+            syncTheme();
+          });
+        }
+        darkMedia.addEventListener("change", syncTheme);
+
+        // 2. Global Motion & Video Playback Controller
+        const motionKey = "yw-motion";
+        const motionBtn = document.getElementById("motion-toggle");
+        const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+        const videos = Array.from(document.querySelectorAll(".project-media video"));
+        const visibleVideos = new WeakSet();
+        let motionPaused = false;
+        try { motionPaused = localStorage.getItem(motionKey) === "paused"; } catch (_) {}
+
+        function isMotionBlocked() {
+          return motionPaused || reducedMotion.matches || document.hidden;
+        }
+
+        function syncVideoPlayback() {
+          const blocked = isMotionBlocked();
+          videos.forEach((video) => {
+            const shouldPlay = !blocked && visibleVideos.has(video) && !video.closest("[hidden]");
+            if (shouldPlay) {
+              const p = video.play();
+              if (p && typeof p.catch === "function") p.catch(() => {});
+            } else {
+              video.pause();
+            }
+          });
+        }
+
+        function syncMotionUI() {
+          const pausedState = motionPaused || reducedMotion.matches;
+          root.dataset.motion = pausedState ? "paused" : "running";
+          if (motionBtn) {
+            motionBtn.hidden = reducedMotion.matches;
+            motionBtn.setAttribute("aria-pressed", String(motionPaused));
+            motionBtn.textContent = motionPaused ? "Play animations" : "Pause animations";
+          }
+          syncVideoPlayback();
+        }
+
+        if (motionBtn) {
+          motionBtn.addEventListener("click", () => {
+            motionPaused = !motionPaused;
+            try { localStorage.setItem(motionKey, motionPaused ? "paused" : "running"); } catch (_) {}
+            syncMotionUI();
+          });
+        }
+        reducedMotion.addEventListener("change", syncMotionUI);
+        document.addEventListener("visibilitychange", () => {
+          root.toggleAttribute("data-page-hidden", document.hidden);
+          syncVideoPlayback();
+        });
+
+        if ("IntersectionObserver" in window) {
+          const focusObserver = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+              entry.target.toggleAttribute("data-offscreen", !entry.isIntersecting);
+            });
+          });
+          document.querySelectorAll(".focus-card").forEach((card) => focusObserver.observe(card));
+
+          const videoObserver = new IntersectionObserver(
+            (entries) => {
+              entries.forEach((entry) => {
+                if (entry.isIntersecting) visibleVideos.add(entry.target);
+                else visibleVideos.delete(entry.target);
+              });
+              syncVideoPlayback();
+            },
+            { threshold: 0.15 }
+          );
+          videos.forEach((v) => videoObserver.observe(v));
+        } else {
+          videos.forEach((v) => visibleVideos.add(v));
+        }
+        syncMotionUI();
+
+        // 3. Publication Tabs (Selected vs Full List)
         const tabs = Array.from(document.querySelectorAll("[data-pub-tab]"));
         const panels = {
           selected: document.getElementById("panel-selected"),
@@ -649,15 +1690,12 @@
             tab.classList.toggle("is-active", isMatch);
             tab.setAttribute("aria-selected", String(isMatch));
             tab.tabIndex = isMatch ? 0 : -1;
-            if (isMatch && shouldFocus) {
-              tab.focus();
-            }
+            if (isMatch && shouldFocus) tab.focus();
           });
           Object.entries(panels).forEach(([key, panel]) => {
-            if (panel) {
-              panel.hidden = key !== targetKey;
-            }
+            if (panel) panel.hidden = key !== targetKey;
           });
+          syncVideoPlayback();
         }
 
         tabs.forEach((tab, index) => {
@@ -678,11 +1716,142 @@
           btn.addEventListener("click", () => {
             activateTab(btn.dataset.switchTab);
             const section = document.getElementById("publications");
-            if (section) {
-              section.scrollIntoView({ behavior: "smooth", block: "start" });
+            if (section) section.scrollIntoView({ behavior: "smooth", block: "start" });
+          });
+        });
+
+        // 4. Full Publications Search & Topic Filter
+        const searchInput = document.getElementById("paper-search");
+        const filterBtns = Array.from(document.querySelectorAll(".filter-pill[data-filter]"));
+        const pubRows = Array.from(document.querySelectorAll("#full-pub-list .pub-row"));
+        const paperCount = document.getElementById("paper-count");
+        const noPapers = document.getElementById("no-papers");
+        const resetBtn = document.getElementById("reset-papers");
+        let activeTopic = "all";
+
+        function updatePaperFilter() {
+          const query = (searchInput ? searchInput.value : "").trim().toLowerCase();
+          const words = query ? query.split(/\s+/) : [];
+          let visibleCount = 0;
+
+          pubRows.forEach((row) => {
+            const matchesTopic = activeTopic === "all" || row.dataset.topic === activeTopic;
+            const hay = (row.textContent + " " + (row.dataset.topic || "")).toLowerCase();
+            const matchesQuery = words.every((w) => hay.includes(w));
+            const show = matchesTopic && matchesQuery;
+            row.hidden = !show;
+            if (show) visibleCount += 1;
+          });
+
+          filterBtns.forEach((btn) => {
+            btn.setAttribute("aria-pressed", String(btn.dataset.filter === activeTopic));
+          });
+          if (paperCount) {
+            paperCount.textContent = `Showing ${visibleCount} of ${pubRows.length} publications`;
+          }
+          if (noPapers) {
+            noPapers.hidden = visibleCount !== 0;
+          }
+        }
+
+        if (searchInput) searchInput.addEventListener("input", updatePaperFilter);
+        filterBtns.forEach((btn) => {
+          btn.addEventListener("click", () => {
+            activeTopic = btn.dataset.filter || "all";
+            updatePaperFilter();
+          });
+        });
+        if (resetBtn) {
+          resetBtn.addEventListener("click", () => {
+            activeTopic = "all";
+            if (searchInput) searchInput.value = "";
+            updatePaperFilter();
+            if (searchInput) searchInput.focus();
+          });
+        }
+
+        // 5. Smart Deep-Links from Research Focus & News to Papers
+        function highlightTarget(el) {
+          if (!el) return;
+          el.classList.remove("is-targeted");
+          void el.offsetWidth;
+          el.classList.add("is-targeted");
+          setTimeout(() => el.classList.remove("is-targeted"), 1800);
+        }
+
+        document.querySelectorAll("[data-paper-link]").forEach((link) => {
+          link.addEventListener("click", (event) => {
+            const targetId = link.dataset.paperLink;
+            const targetTab = link.dataset.paperTab || "selected";
+            const targetEl = document.getElementById(targetId);
+            if (!targetEl) return;
+
+            event.preventDefault();
+            activateTab(targetTab);
+            if (targetTab === "all") {
+              activeTopic = "all";
+              if (searchInput) searchInput.value = "";
+              updatePaperFilter();
+            }
+            targetEl.scrollIntoView({ behavior: "smooth", block: "center" });
+            highlightTarget(targetEl);
+            if (history.replaceState) {
+              history.replaceState(null, "", "#" + targetId);
             }
           });
         });
+
+        // 6. BibTeX Drawers & Copy Buttons
+        document.querySelectorAll("[data-bib-toggle]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const drawer = document.getElementById(btn.dataset.bibToggle);
+            if (!drawer) return;
+            const willOpen = drawer.hidden;
+            drawer.hidden = !willOpen;
+            btn.setAttribute("aria-expanded", String(willOpen));
+          });
+        });
+
+        function copyText(text, btn, defaultLabel) {
+          const done = () => {
+            btn.textContent = "Copied!";
+            setTimeout(() => { btn.textContent = defaultLabel; }, 1600);
+          };
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
+          } else {
+            fallbackCopy(text, done);
+          }
+        }
+
+        function fallbackCopy(text, onSuccess) {
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          ta.setAttribute("readonly", "");
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          try {
+            if (document.execCommand("copy")) onSuccess();
+          } catch (_) {}
+          document.body.removeChild(ta);
+        }
+
+        document.querySelectorAll("[data-copy-target]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const drawer = document.getElementById(btn.dataset.copyTarget);
+            const code = drawer ? drawer.querySelector("code") : null;
+            if (code) copyText(code.textContent, btn, "Copy");
+          });
+        });
+
+        const copyEmailBtn = document.getElementById("copy-email");
+        if (copyEmailBtn) {
+          copyEmailBtn.addEventListener("click", () => {
+            copyText(copyEmailBtn.dataset.email || "weiyuxiang@gatech.edu", copyEmailBtn, "Copy email");
+          });
+        }
       })();
     </script>
   </body>

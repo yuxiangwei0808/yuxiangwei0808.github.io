@@ -149,7 +149,7 @@ abbr[title] {
 }
 
 .nav-inner {
-  max-width: 940px;
+  max-width: 1020px;
   min-height: 62px;
   margin: 0 auto;
   padding: 0 28px;
@@ -256,13 +256,13 @@ abbr[title] {
    ========================================================================== */
 
 .page {
-  max-width: 940px;
+  max-width: 1020px;
   margin: 0 auto;
   padding: 0 28px;
 }
 
 .section {
-  padding: 50px 0;
+  padding: 42px 0;
   border-top: 1px solid var(--line);
   scroll-margin-top: 76px;
 }
@@ -334,8 +334,8 @@ h3 {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 176px;
   gap: 44px;
-  align-items: start;
-  padding: 54px 0 48px;
+  align-items: center;
+  padding: 40px 0 34px;
   scroll-margin-top: 84px;
 }
 
@@ -438,7 +438,6 @@ h3 {
 
 .hero-aside {
   justify-self: end;
-  padding-top: 6px;
 }
 
 .hero-portrait {
@@ -446,9 +445,8 @@ h3 {
   height: 168px;
   border-radius: 50%;
   overflow: hidden;
-  border: 3px solid var(--surface);
-  outline: 1px solid var(--line);
-  background: var(--surface);
+  border: 2px solid var(--line-strong);
+  background: #ffffff;
   box-shadow: var(--shadow-md);
 }
 
@@ -678,6 +676,11 @@ h3 {
 .sc-micro {
   fill: var(--muted);
   font: 500 8px var(--font-sans);
+}
+
+.sc-bar-text {
+  fill: var(--ink);
+  font: 600 8px var(--font-sans);
 }
 
 .sc-tiny {
@@ -1223,10 +1226,10 @@ h3 {
 
 .project-card {
   display: grid;
-  grid-template-columns: 320px minmax(0, 1fr);
-  gap: 24px;
-  align-items: start;
-  padding: 20px;
+  grid-template-columns: 360px minmax(0, 1fr);
+  gap: 26px;
+  align-items: center;
+  padding: 20px 22px;
   border: 1px solid var(--line);
   border-radius: 14px;
   background: var(--surface);
@@ -1938,7 +1941,7 @@ h3 {
 }
 
 .site-footer {
-  max-width: 940px;
+  max-width: 1020px;
   margin: 0 auto;
   padding: 22px 28px 34px;
   border-top: 1px solid var(--line);

@@ -678,11 +678,6 @@ h3 {
   font: 500 8px var(--font-sans);
 }
 
-.sc-bar-text {
-  fill: var(--ink);
-  font: 600 8px var(--font-sans);
-}
-
 .sc-tiny {
   fill: currentColor;
   font: 700 6.8px var(--font-sans);
@@ -736,25 +731,42 @@ h3 {
   animation: sc-ring-pulse 12s ease-in-out infinite;
 }
 
-.sc-bar-track {
+.sc-layer {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.45;
+  animation: sc-layer-glow 12s ease-in-out infinite;
+}
+
+.layer-top {
   fill: currentColor;
-  fill-opacity: 0.08;
+  fill-opacity: 0.1;
+  animation-delay: 0s;
 }
 
-.sc-bar-fill {
+.layer-mid {
+  animation-delay: 0.35s;
+}
+
+.layer-bot {
+  animation-delay: 0.7s;
+}
+
+.sc-mem-row {
   fill: currentColor;
-  fill-opacity: 0.26;
-  transform-box: fill-box;
-  transform-origin: left center;
+  fill-opacity: 0.05;
+  stroke: currentColor;
+  stroke-width: 0.9;
+  stroke-opacity: 0.22;
+  animation: sc-mem-highlight 12s ease-in-out infinite;
 }
 
-.brain-fast {
-  animation: sc-bar-fast 12s ease-in-out infinite;
-}
-
-.brain-slow {
-  animation: sc-bar-slow 12s ease-in-out infinite;
-}
+.ag-mem-r1 { animation-delay: 0s; }
+.ag-mem-r2 { animation-delay: 0.45s; }
+.ag-mem-r3 { animation-delay: 0.9s; }
 
 .sc-muted-wave {
   fill: none;
@@ -824,23 +836,6 @@ h3 {
 .ag-sig-3 { animation-name: sc-sig-phase3; }
 
 /* Agent diagram specifics */
-.sc-mem-path {
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  stroke-dasharray: 100;
-  stroke-dashoffset: 100;
-  animation: sc-mem-trace 12s ease-in-out infinite;
-}
-
-.ag-node-hit {
-  fill: currentColor;
-  opacity: 0.35;
-  animation: sc-node-pulse 12s ease-in-out infinite;
-}
-
 .sc-placeholder {
   fill: currentColor;
   opacity: 0.25;
@@ -983,15 +978,14 @@ h3 {
   42%, 56% { opacity: 0.52; }
 }
 
-@keyframes sc-bar-fast {
-  0%, 34%, 68%, 100% { transform: scaleX(0.68); }
-  46% { transform: scaleX(1); }
-  56% { transform: scaleX(0.82); }
+@keyframes sc-layer-glow {
+  0%, 30%, 66%, 100% { opacity: 0.42; }
+  42%, 56% { opacity: 1; }
 }
 
-@keyframes sc-bar-slow {
-  0%, 36%, 72%, 100% { transform: scaleX(0.78); }
-  54% { transform: scaleX(1); }
+@keyframes sc-mem-highlight {
+  0%, 30%, 100% { fill-opacity: 0.05; stroke-opacity: 0.22; }
+  10%, 22% { fill-opacity: 0.18; stroke-opacity: 0.72; }
 }
 
 @keyframes sc-forecast-draw {
@@ -1016,13 +1010,6 @@ h3 {
 @keyframes sc-phase3-show {
   0%, 78%, 97%, 100% { opacity: 0; }
   83%, 94% { opacity: 1; }
-}
-
-@keyframes sc-mem-trace {
-  0%, 4% { stroke-dashoffset: 100; opacity: 0; }
-  8% { opacity: 0.9; }
-  26%, 92% { stroke-dashoffset: 0; opacity: 0.85; }
-  100% { stroke-dashoffset: 100; opacity: 0; }
 }
 
 @keyframes sc-blink {
@@ -1065,8 +1052,7 @@ h3 {
     transition: none !important;
   }
   .sc-forecast,
-  .sc-align-line,
-  .sc-mem-path {
+  .sc-align-line {
     stroke-dashoffset: 0;
     opacity: 0.9;
   }

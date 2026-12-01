@@ -41,7 +41,7 @@
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400&display=swap"
       rel="stylesheet"
     >
-    <link rel="stylesheet" href="styles.css?v=20261201-2">
+    <link rel="stylesheet" href="styles.css?v=20261201-3">
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -179,7 +179,7 @@
               focusable="false"
             >
               <title id="diag-brain-title">World and foundation models for brain dynamics</title>
-              <desc id="diag-brain-desc">An illustrative three-phase cycle: encode continuous 4D fMRI neural signals into a two-timescale latent world model, forecast multi-minute brain rollouts, and align representations with language and vision.</desc>
+              <desc id="diag-brain-desc">An illustrative three-phase cycle: observe continuous brain signals, learn latent world and foundation representations, and generalize to dynamics forecasting and multimodal alignment.</desc>
               <defs>
                 <radialGradient id="brain-aura">
                   <stop stop-color="var(--focus-accent)" stop-opacity="0.16"/>
@@ -198,14 +198,14 @@
 
               <!-- Phase header bar -->
               <g class="sc-steps">
-                <text x="20" y="18">INFER</text>
-                <text x="142" y="18">SIMULATE</text>
-                <text x="282" y="18">ALIGN</text>
+                <text x="20" y="18">OBSERVE</text>
+                <text x="150" y="18">MODEL</text>
+                <text x="268" y="18">GENERALIZE</text>
               </g>
-              <path class="sc-rule" d="M20 27H96M142 27H224M282 27H340"/>
+              <path class="sc-rule" d="M20 27H96M142 27H222M268 27H342"/>
               <path class="sc-phase phase-1" d="M20 27H96"/>
-              <path class="sc-phase phase-2" d="M142 27H224"/>
-              <path class="sc-phase phase-3" d="M282 27H340"/>
+              <path class="sc-phase phase-2" d="M142 27H222"/>
+              <path class="sc-phase phase-3" d="M268 27H342"/>
 
               <!-- Wires & signals -->
               <path class="sc-wire" d="M98 104H136M224 92C241 92 239 74 258 74M224 116C241 116 239 134 258 134"/>
@@ -214,10 +214,10 @@
               <path class="sc-signal brain-sig-3" pathLength="100" d="M224 116C241 116 239 134 258 134"/>
               <path class="sc-arrow" d="m131 101 4 3-4 3m122-36 4 3-4 3m0 54 4 3-4 3"/>
 
-              <!-- Left Panel: 4D fMRI -->
+              <!-- Left Panel: Brain Signals -->
               <g class="sc-panel">
                 <rect class="sc-paper" x="16" y="46" width="82" height="114" rx="10"/>
-                <text class="sc-small" x="57" y="63" text-anchor="middle">4D fMRI</text>
+                <text class="sc-small" x="57" y="63" text-anchor="middle">Brain</text>
                 <g class="sc-net-edges">
                   <line x1="36" y1="84" x2="56" y2="76"/>
                   <line x1="56" y1="76" x2="77" y2="85"/>
@@ -233,59 +233,54 @@
                   <circle cx="48" cy="104" r="3.6"/>
                   <circle cx="66" cy="103" r="4"/>
                 </g>
-                <path class="sc-wave-bg" d="M26 130 Q36 119 46 130 T66 130 T86 130"/>
-                <path class="sc-wave brain-wave" pathLength="100" d="M26 130 Q36 119 46 130 T66 130 T86 130"/>
-                <rect class="sc-tag-bg" x="30" y="142" width="54" height="12" rx="4"/>
-                <text class="sc-tiny" x="57" y="150.5" text-anchor="middle">BIOSIGNAL</text>
+                <path class="sc-wave-bg" d="M26 128 Q36 117 46 128 T66 128 T86 128"/>
+                <path class="sc-wave brain-wave" pathLength="100" d="M26 128 Q36 117 46 128 T66 128 T86 128"/>
+                <rect class="sc-tag-bg" x="31" y="141" width="52" height="13" rx="4"/>
+                <text class="sc-tiny" x="57" y="150" text-anchor="middle">SIGNALS</text>
               </g>
 
-              <!-- Center Panel: Latent World Model -->
+              <!-- Center Panel: Latent World & Foundation Model -->
               <g class="sc-panel">
                 <rect class="sc-ring brain-ring" x="130" y="50" width="100" height="108" rx="20"/>
                 <rect class="sc-paper" x="136" y="56" width="88" height="96" rx="15"/>
                 <rect x="136" y="56" width="88" height="96" rx="15" fill="url(#brain-glass)"/>
-                <text class="sc-tiny" x="180" y="72" text-anchor="middle">LATENT STATE</text>
-                <!-- Fast / Slow timescale bars -->
-                <rect class="sc-bar-track" x="148" y="81" width="64" height="12" rx="4"/>
-                <rect class="sc-bar-fill brain-fast" x="148" y="81" width="46" height="12" rx="4"/>
-                <text class="sc-bar-text" x="153" y="90">fast</text>
-
-                <rect class="sc-bar-track" x="148" y="99" width="64" height="12" rx="4"/>
-                <rect class="sc-bar-fill brain-slow" x="148" y="99" width="56" height="12" rx="4"/>
-                <text class="sc-bar-text" x="153" y="108">slow</text>
-
-                <text class="sc-label" x="180" y="131" text-anchor="middle">World Model</text>
-                <text class="sc-micro" x="180" y="143" text-anchor="middle">JEPA &#183; tokens</text>
+                <!-- Stacked foundation/latent representation emblem -->
+                <g class="brain-layers">
+                  <path class="sc-layer layer-top" d="m180 71 21 10-21 10-21-10Z"/>
+                  <path class="sc-layer layer-mid" d="m159 90 21 10 21-10"/>
+                  <path class="sc-layer layer-bot" d="m159 99 21 10 21-10"/>
+                </g>
+                <text class="sc-label" x="180" y="129" text-anchor="middle">Neural Model</text>
+                <text class="sc-micro" x="180" y="142" text-anchor="middle">latent space</text>
               </g>
 
-              <!-- Right Top: Rollout Forecast -->
+              <!-- Right Top: Dynamics & Forecasting -->
               <g class="sc-panel">
                 <rect class="sc-paper" x="258" y="46" width="86" height="54" rx="10"/>
-                <text class="sc-small" x="268" y="61">Rollout</text>
-                <text class="sc-tiny" x="335" y="61" text-anchor="end">5 MIN</text>
+                <text class="sc-small" x="268" y="61">Dynamics</text>
                 <path class="sc-rule" d="M268 89H334"/>
                 <path class="sc-muted-wave" d="M268 82 Q280 73 292 81"/>
                 <path class="sc-forecast brain-forecast" pathLength="100" d="M292 81 Q304 89 314 76 T334 79"/>
                 <circle class="brain-dot-end" cx="334" cy="79" r="3"/>
               </g>
 
-              <!-- Right Bottom: Language & Vision Alignment -->
+              <!-- Right Bottom: Multimodal Alignment & Decoding -->
               <g class="sc-panel">
                 <rect class="sc-paper" x="258" y="108" width="86" height="54" rx="10"/>
-                <text class="sc-small" x="268" y="123">Multimodal</text>
-                <path class="sc-muted-line" d="M268 136H306M268 147H318"/>
-                <path class="sc-align-line brain-align" pathLength="100" d="M268 136H306M268 147H318"/>
+                <text class="sc-small" x="268" y="123">Alignment</text>
+                <path class="sc-muted-line" d="M268 136H306M268 147H316"/>
+                <path class="sc-align-line brain-align" pathLength="100" d="M268 136H306M268 147H316"/>
                 <g class="brain-check">
-                  <circle class="sc-ok-bg" cx="332" cy="144" r="8"/>
-                  <path class="sc-ok" d="m328.5 144 2.4 2.4 4.6-5"/>
+                  <circle class="sc-ok-bg" cx="331" cy="144" r="8"/>
+                  <path class="sc-ok" d="m327.5 144 2.4 2.4 4.6-5"/>
                 </g>
               </g>
 
               <!-- Synchronized live captions -->
               <g class="sc-caption" text-anchor="middle">
-                <text class="cap-1" x="180" y="196">Encode continuous fMRI into latent neural states.</text>
-                <text class="cap-2" x="180" y="196">Roll out dynamics &amp; generalize across subjects.</text>
-                <text class="cap-3" x="180" y="196">Align brain activity with language and vision.</text>
+                <text class="cap-1" x="180" y="196">Sense continuous brain activity across individuals.</text>
+                <text class="cap-2" x="180" y="196">Learn shared latent dynamics and representations.</text>
+                <text class="cap-3" x="180" y="196">Forecast, decode, and reason across modalities.</text>
               </g>
             </svg>
 
@@ -328,7 +323,7 @@
               focusable="false"
             >
               <title id="diag-agents-title">Reliable and long-horizon AI agents</title>
-              <desc id="diag-agents-desc">An illustrative three-phase cycle: retrieve structured long-horizon memory, act and post-train in interactive RL environments with user simulation, and verify scientific claims through deterministic gates.</desc>
+              <desc id="diag-agents-desc">An illustrative three-phase cycle: maintain and retrieve long-horizon memory, act and adapt through interactive environment feedback, and verify outputs for reliable reasoning.</desc>
               <defs>
                 <radialGradient id="agents-aura">
                   <stop stop-color="var(--focus-accent)" stop-opacity="0.16"/>
@@ -347,14 +342,14 @@
 
               <!-- Phase header bar -->
               <g class="sc-steps">
-                <text x="20" y="18">RECALL</text>
-                <text x="150" y="18">ACT &amp; SIM</text>
+                <text x="18" y="18">REMEMBER</text>
+                <text x="148" y="18">INTERACT</text>
                 <text x="278" y="18">VERIFY</text>
               </g>
-              <path class="sc-rule" d="M20 27H96M150 27H224M278 27H340"/>
-              <path class="sc-phase phase-1" d="M20 27H96"/>
-              <path class="sc-phase phase-2" d="M150 27H224"/>
-              <path class="sc-phase phase-3" d="M278 27H340"/>
+              <path class="sc-rule" d="M18 27H96M146 27H222M276 27H342"/>
+              <path class="sc-phase phase-1" d="M18 27H96"/>
+              <path class="sc-phase phase-2" d="M146 27H222"/>
+              <path class="sc-phase phase-3" d="M276 27H342"/>
 
               <!-- Wires & signals -->
               <path class="sc-wire" d="M98 88H138M222 88H258M166 126V144M194 144V126"/>
@@ -368,53 +363,44 @@
               <g class="sc-panel">
                 <rect class="sc-paper" x="16" y="46" width="82" height="114" rx="10"/>
                 <text class="sc-small" x="57" y="63" text-anchor="middle">Memory</text>
-                <g class="sc-net-edges">
-                  <line x1="34" y1="84" x2="58" y2="79"/>
-                  <line x1="58" y1="79" x2="78" y2="96"/>
-                  <line x1="34" y1="84" x2="40" y2="112"/>
-                  <line x1="40" y1="112" x2="66" y2="120"/>
-                  <line x1="58" y1="79" x2="66" y2="120"/>
-                  <line x1="78" y1="96" x2="66" y2="120"/>
-                </g>
-                <path class="sc-mem-path ag-mem-path" pathLength="100" d="M34 84 L58 79 L66 120"/>
-                <g class="sc-mem-nodes">
-                  <circle class="ag-node-hit" cx="34" cy="84" r="4"/>
-                  <circle class="ag-node-hit" cx="58" cy="79" r="4"/>
-                  <circle class="sc-placeholder" cx="78" cy="96" r="3.5"/>
-                  <circle class="sc-placeholder" cx="40" cy="112" r="3.5"/>
-                  <circle class="ag-node-hit" cx="66" cy="120" r="4"/>
-                </g>
-                <rect class="sc-tag-bg" x="26" y="142" width="62" height="12" rx="4"/>
-                <text class="sc-tiny" x="57" y="150.5" text-anchor="middle">FLAT / GRAPH</text>
+                <!-- Stacked persistent memory records -->
+                <rect class="sc-mem-row ag-mem-r1" x="26" y="74" width="62" height="14" rx="4"/>
+                <path class="sc-muted-line" d="M33 81H75"/>
+                <rect class="sc-mem-row ag-mem-r2" x="26" y="94" width="62" height="14" rx="4"/>
+                <path class="sc-muted-line" d="M33 101H80"/>
+                <rect class="sc-mem-row ag-mem-r3" x="26" y="114" width="62" height="14" rx="4"/>
+                <path class="sc-muted-line" d="M33 121H69"/>
+                <rect class="sc-tag-bg" x="30" y="141" width="54" height="13" rx="4"/>
+                <text class="sc-tiny" x="57" y="150" text-anchor="middle">CONTEXT</text>
               </g>
 
-              <!-- Center Panel: Tool-Using Agent -->
+              <!-- Center Panel: AI Agent -->
               <g class="sc-panel">
                 <rect class="sc-ring ag-ring" x="132" y="44" width="96" height="88" rx="20"/>
                 <rect class="sc-paper" x="138" y="50" width="84" height="76" rx="15"/>
                 <rect x="138" y="50" width="84" height="76" rx="15" fill="url(#agents-glass)"/>
                 <path class="sc-icon" d="m158 72 10 8-10 8"/>
                 <path class="sc-cursor" d="M176 88H194"/>
-                <text class="sc-label" x="180" y="112" text-anchor="middle">LLM Agent</text>
+                <text class="sc-label" x="180" y="112" text-anchor="middle">AI Agent</text>
               </g>
 
-              <!-- Bottom Center: Interactive RL Env & User Sim -->
+              <!-- Bottom Center: Interactive Environment -->
               <g class="sc-panel">
-                <rect class="sc-paper" x="124" y="144" width="112" height="28" rx="9"/>
-                <rect class="ag-env-flash" x="124" y="144" width="112" height="28" rx="9"/>
-                <text class="sc-small" x="180" y="161" text-anchor="middle">RL Env &#183; User Sim</text>
+                <rect class="sc-paper" x="126" y="144" width="108" height="28" rx="9"/>
+                <rect class="ag-env-flash" x="126" y="144" width="108" height="28" rx="9"/>
+                <text class="sc-small" x="180" y="161" text-anchor="middle">Environment</text>
               </g>
 
-              <!-- Right Panel: 5-Gate Audit -->
+              <!-- Right Panel: Verification & Grounded Checks -->
               <g class="sc-panel">
                 <rect class="sc-paper" x="258" y="46" width="86" height="114" rx="10"/>
-                <text class="sc-small" x="301" y="63" text-anchor="middle">Claim Audit</text>
+                <text class="sc-small" x="301" y="63" text-anchor="middle">Checks</text>
 
-                <!-- Gate 1: Plan -->
+                <!-- Check 1 -->
                 <path class="sc-muted-line" d="M286 83H332"/>
                 <path class="sc-ok" d="m268 82 2.5 2.5 4.8-5"/>
 
-                <!-- Gate 2: Confound (catches bad claim then confirms) -->
+                <!-- Check 2: catches error then verifies -->
                 <path class="sc-muted-line" d="M286 105H328"/>
                 <g class="ag-warn">
                   <circle class="sc-warn-bg" cx="272" cy="105" r="6.5"/>
@@ -422,20 +408,20 @@
                 </g>
                 <path class="sc-ok ag-pass-2" d="m268 104 2.5 2.5 4.8-5"/>
 
-                <!-- Gate 3: Replicate -->
+                <!-- Check 3 -->
                 <path class="sc-muted-line" d="M286 127H324"/>
                 <circle class="sc-placeholder ag-pend" cx="272" cy="127" r="3"/>
                 <path class="sc-ok ag-pass-3" d="m268 126 2.5 2.5 4.8-5"/>
 
-                <rect class="sc-tag-bg ag-badge" x="268" y="142" width="66" height="12" rx="4"/>
-                <text class="sc-tiny ag-badge" x="301" y="150.5" text-anchor="middle">0% FALSE</text>
+                <rect class="sc-tag-bg ag-badge" x="271" y="141" width="60" height="13" rx="4"/>
+                <text class="sc-tiny ag-badge" x="301" y="150" text-anchor="middle">RELIABLE</text>
               </g>
 
               <!-- Synchronized live captions -->
               <g class="sc-caption" text-anchor="middle">
-                <text class="cap-1" x="180" y="196">Retrieve structured context from long-term memory.</text>
-                <text class="cap-2" x="180" y="196">Post-train &amp; evaluate in interactive RL loops.</text>
-                <text class="cap-3" x="180" y="196">Audit scientific claims with deterministic gates.</text>
+                <text class="cap-1" x="180" y="196">Maintain and retrieve long-horizon memory.</text>
+                <text class="cap-2" x="180" y="196">Act, use tools, and learn from feedback.</text>
+                <text class="cap-3" x="180" y="196">Evaluate and verify outcomes for reliability.</text>
               </g>
             </svg>
 
